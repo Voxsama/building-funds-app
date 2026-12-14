@@ -10,14 +10,26 @@
   --green:#0f9d58; --green-soft:#e6f4ec;
   --red:#d93025; --red-soft:#fdecea;
   --amber:#b45309; --amber-soft:#fef3e2;
-  --line:#e4e9f0; --accent:#2f6fed;
+  --line:#e4e9f0; --accent:#2f6fed; --accent-soft:#eaf1fe;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
-.wrap{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+.screen{display:none}
+.screen.active{display:block}
 header{padding:6px 2px 16px}
+header .row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 header h1{font-size:22px;letter-spacing:-.2px}
 header .sub{color:var(--muted);font-size:14px;margin-top:2px}
+.btn{display:inline-block;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:8px 14px;font-size:13.5px;font-weight:600;cursor:pointer}
+.btn:hover{background:var(--bg)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:#2558c4}
+.btn.small{padding:5px 10px;font-size:12.5px}
+.btn.danger{color:var(--red);border-color:#f3c1bd}
+.btn.danger:hover{background:var(--red-soft)}
+.btn.ghost{border:none;background:none;color:var(--muted);font-weight:500}
+.btn:disabled{opacity:.45;cursor:default}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
 .card .label{font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.6px}
@@ -60,46 +72,108 @@ td.neg{color:var(--red);font-weight:600}
 .act .sum{font-weight:700;font-size:13.5px;font-variant-numeric:tabular-nums}
 .sum.in{color:var(--green)}
 .sum.out{color:var(--red)}
-.chart{width:100%;height:auto;display:block}
+.chip{display:inline-block;font-size:11px;font-weight:700;border-radius:99px;padding:2px 8px;margin-left:6px;vertical-align:1px}
+.chip.ok{background:var(--green-soft);color:var(--green)}
+.chip.bad{background:var(--red-soft);color:var(--red)}
+.chip.warn{background:var(--amber-soft);color:var(--amber)}
+svg{width:100%;height:auto;display:block}
+svg text{font-family:inherit}
+/* sign-in / denied / setup */
+.center{min-height:70vh;display:flex;align-items:center;justify-content:center;text-align:center}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:32px 28px;max-width:420px}
+.box .logo{font-size:40px;margin-bottom:10px}
+.box h2{font-size:18px;margin-bottom:6px}
+.box p{font-size:13.5px;color:var(--muted);margin-bottom:16px}
+.gbtn{display:inline-flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 18px;font-size:14.5px;font-weight:600;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.gbtn:hover{background:var(--bg)}
+.gbtn svg{width:18px;height:18px}
+.setupbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;font-size:14px;max-width:560px}
+.setupbox ol{padding-left:18px;font-size:13.5px;line-height:1.8;margin-top:8px}
+.setupbox code{background:var(--bg);padding:1px 5px;border-radius:4px;font-size:12.5px}
 .foot{font-size:12px;color:var(--muted);text-align:center;margin-top:20px;line-height:1.7}
 .foot a{color:var(--accent);text-decoration:none}
-.error,.setup{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;font-size:14px}
-.error h2,.setup h2{font-size:16px;margin-bottom:8px}
-.error li,.setup li{margin:6px 0 6px 18px;font-size:13.5px}
-.error code,.setup code{background:var(--bg);padding:1px 5px;border-radius:4px;font-size:12.5px}
-.error .fix{margin-top:10px;font-size:13px;color:var(--muted)}
-.hidden{display:none}
-svg text{font-family:inherit}
+/* forms */
+form .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+form .full{grid-column:1/-1}
+label{font-size:12px;font-weight:600;color:var(--muted);display:block;margin-bottom:3px}
+input,select{width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 11px;font-size:14px;background:#fff;color:var(--ink);font-family:inherit}
+input:focus,select:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
+.formrow{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}
+/* admin: residents + inbox */
+.list{list-style:none}
+.list li{display:flex;gap:10px;align-items:center;padding:9px 2px;border-bottom:1px solid var(--line);font-size:13.5px}
+.list li:last-child{border-bottom:none}
+.list .name{font-weight:600;flex:1}
+.list .meta2{color:var(--muted);font-size:12px}
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.tabs .btn.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.empty{color:var(--muted);font-size:13px;padding:8px 0}
+@media(max-width:480px){
+  .tiles{grid-template-columns:repeat(2,1fr)}
+  .cards{grid-template-columns:1fr}
+  form .grid{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <h1 id="title">Building Fund</h1>
-    <div class="sub" id="subtitle">8 homes &times; ₹1,000 / month</div>
-  </header>
 
-  <div id="setup" class="setup hidden">
-    <h2>One-time setup needed</h2>
-    <ol style="padding-left:18px;font-size:13.5px;line-height:1.8">
-      <li>Create a Google Sheet, name the first tab <code>Ledger</code>, and share it with <b>Anyone with the link &rarr; Viewer</b>.</li>
-      <li>Copy the Sheet ID from its URL (the part between <code>/d/</code> and <code>/edit</code>).</li>
-      <li>Open this file in a code editor and paste the ID into <code>CONFIG.SHEET_ID</code> near the top of the page source.</li>
-      <li>Save &amp; refresh. That's all — the ledger updates automatically from the sheet.</li>
-    </ol>
+  <!-- ============ SIGN IN ============ -->
+  <div id="screen-signin" class="screen active">
+    <div class="center">
+      <div class="box">
+        <div class="logo">🏢</div>
+        <h2 id="signin-title">Building Fund</h2>
+        <p id="signin-sub">Sign in with the Gmail registered by the building admin to view the fund.</p>
+        <button class="gbtn" id="btn-signin">
+          <svg viewBox="0 0 488 512"><path fill="#4285F4" d="M488 262.2c0-70.7-40.8-130.5-100.8-162.2l-15.1 112.7L288 244.9V105.5C339.3 77.2 398 57.3 464 57.3V0C415.9 0 341.1 6.4 290.1 41.5 239 6.4 186.4 0 121.7 0v57.3c66 0 117.2 19.5 167.2 55.1V245l-46.8 33.6L74 196.7C28.9 228.2 0 282 0 339.5 0 445 71.6 512 171.9 512c94.9 0 167.9-64.5 167.9-155.6 0-49.9-20.4-92.5-58.5-121.5l58.5-42z" fill="#FBBC05"/><path fill="#34A853" d="M464 57.3v-41C400 6.8 317.5 0 244 0V45c55 0 101.5 19.6 140.5 52.3z"/></svg>
+          Sign in with Gmail
+        </button>
+        <p style="margin-top:14px;font-size:12px">Nothing is stored on your phone. Sign out anytime — your data stays safe in the cloud.</p>
+      </div>
+    </div>
   </div>
 
-  <div id="error" class="error hidden">
-    <h2>Couldn't load the ledger</h2>
-    <ul>
-      <li>Is the sheet shared with <b>"Anyone with the link &rarr; Viewer"</b>?</li>
-      <li>Does the tab name match <code>Ledger</code> (or did you update <code>SHEET_NAME</code>)?</li>
-      <li>Is the <code>SHEET_ID</code> correct?</li>
-    </ul>
-    <p class="fix">After fixing, just refresh this page.</p>
+  <!-- ============ DENIED ============ -->
+  <div id="screen-denied" class="screen">
+    <div class="center">
+      <div class="box">
+        <div class="logo">🔒</div>
+        <h2>Access not granted</h2>
+        <p>This Gmail isn't registered for the building fund. Ask the building admin to add your Gmail (Admins → Residents). When you move out, the admin removes it and your access ends here — nothing on this phone is kept.</p>
+        <button class="btn small" id="btn-signout-denied">Use a different Gmail</button>
+      </div>
+    </div>
   </div>
 
-  <main id="main" class="hidden">
+  <!-- ============ SETUP (config missing) ============ -->
+  <div id="screen-setup" class="screen">
+    <div class="center">
+      <div class="setupbox">
+        <h2 style="font-size:16px">One-time setup needed</h2>
+        <ol>
+          <li>Create a <b>Firebase</b> project at <code>console.firebase.google.com</code> (free "Spark" plan).</li>
+          <li>Enable <b>Authentication → Google sign-in</b> and create a <b>Firestore</b> database.</li>
+          <li>Paste the security rules from <code>RULES.txt</code> in this folder.</li>
+          <li>Copy your Firebase config (Project settings → Your apps) into <code>index.html</code> where it says <code>PASTE_FIREBASE_CONFIG</code>.</li>
+          <li>Seed your admin account as described in <code>SETUP.md</code>, then refresh.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ MAIN APP ============ -->
+  <div id="screen-app" class="screen">
+    <header>
+      <div class="row">
+        <div>
+          <h1 id="title">Building Fund</h1>
+          <div class="sub" id="subtitle">—</div>
+        </div>
+        <button class="btn small ghost" id="btn-signout">Sign out</button>
+      </div>
+    </header>
+
     <div class="cards">
       <div class="card">
         <div class="label">Balance</div>
@@ -109,23 +183,23 @@ svg text{font-family:inherit}
       <div class="card">
         <div class="label">Collected this month</div>
         <div class="value" id="c-collected">—</div>
-        <div class="note" id="c-collected-note">of &yen;8,000 expected</div>
+        <div class="note" id="c-collected-note">—</div>
       </div>
       <div class="card">
         <div class="label">Spent this month</div>
         <div class="value red" id="c-expensed">—</div>
-        <div class="note" id="c-expensed-note">on 0 entries</div>
+        <div class="note" id="c-expensed-note">—</div>
       </div>
       <div class="card">
         <div class="label">Still to collect</div>
         <div class="value" id="c-due">—</div>
-        <div class="note" id="c-due-note">from 0 homes</div>
+        <div class="note" id="c-due-note">—</div>
       </div>
     </div>
 
     <div class="section">
       <h2 id="who-tile-title">Who's paid</h2>
-      <div class="hint" id="who-hint">This month, so far.</div>
+      <div class="hint">This month, so far.</div>
       <div class="tiles" id="tiles"></div>
     </div>
 
@@ -146,159 +220,253 @@ svg text{font-family:inherit}
       <div class="hint">Latest 8 ledger entries.</div>
       <ul class="act" id="recent"></ul>
     </div>
-  </main>
 
-  <div class="foot" id="foot"></div>
+    <!-- RESIDENT: my home -->
+    <div class="section" id="myhome-sec" hidden>
+      <h2>My home</h2>
+      <div class="hint">Cross-check with the admin's records.</div>
+      <div id="myhome"></div>
+    </div>
+
+    <!-- ADMIN panels -->
+    <div id="admin" hidden>
+      <div class="section">
+        <div class="tabs">
+          <button class="btn small active" data-tab="rec">＋ Record entry</button>
+          <button class="btn small" data-tab="res">Residents</button>
+          <button class="btn small" data-tab="inbox">Inbox <span id="inbox-badge" class="chip warn" hidden>0</span></button>
+          <button class="btn small" data-tab="export">Export</button>
+        </div>
+
+        <div id="tab-rec">
+          <form id="form-entry">
+            <div class="grid">
+              <div><label>Type</label><select id="e-type"><option value="collected">Collected</option><option value="expense">Expense</option></select></div>
+              <div><label>Date</label><input type="date" id="e-date" required></div>
+              <div><label>Home</label><input type="number" id="e-home" min="1" placeholder="blank for expenses"></div>
+              <div><label>Amount (₹)</label><input type="number" id="e-amt" min="1" step="1" required></div>
+              <div class="full"><label>Description</label><input type="text" id="e-desc" placeholder="e.g. December dues / Painting 3rd floor"></div>
+              <div class="full"><label>Receipt photo link (optional)</label><input type="url" id="e-ref" placeholder="https://…"></div>
+            </div>
+            <div class="formrow">
+              <button type="submit" class="btn primary">Save entry</button>
+              <span id="entry-status" style="font-size:12.5px;color:var(--muted)"></span>
+            </div>
+          </form>
+        </div>
+
+        <div id="tab-res" hidden>
+          <div class="hint">Remove a Gmail when someone moves out — their access ends immediately.</div>
+          <form id="form-resident" class="grid">
+            <div><label>Gmail (lowercase)</label><input type="email" id="r-email" placeholder="name@gmail.com" required></div>
+            <div><label>Name</label><input type="text" id="r-name" required></div>
+            <div><label>Home #</label><input type="number" id="r-home" min="1"></div>
+            <div><label>Role</label><select id="r-role"><option value="resident">resident</option><option value="admin">admin</option></select></div>
+            <div class="formrow full" style="margin-top:2px"><button type="submit" class="btn primary">Add resident</button></div>
+          </form>
+          <ul class="list" id="resident-list" style="margin-top:12px"></ul>
+        </div>
+
+        <div id="tab-inbox" hidden>
+          <div class="hint" id="inbox-empty">No pending requests or disputes. 🎉</div>
+          <div id="inbox"></div>
+        </div>
+
+        <div id="tab-export" hidden>
+          <div class="hint">Download the full ledger as CSV (for records / audit). The cloud is the official copy.</div>
+          <button class="btn primary" id="btn-csv">Download ledger.csv</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot" id="foot"></div>
+  </div>
 </div>
 
-<script>
-// ====== CONFIG — edit these when you set up ============
-const CONFIG = {
-  SHEET_ID: "PASTE_GOOGLE_SHEET_ID_HERE",
-  SHEET_NAME: "Ledger",        // tab name in your Google Sheet
-  HOMES: 8,                    // number of homes
-  MONTHLY_DUE: 1000,           // rupees each home pays per month
-  BUILDING_NAME: "Building Fund",
+<script type="module">
+/* =====================================================================
+   1) PASTE YOUR FIREBASE CONFIG HERE (Project settings → Your apps → SDK)
+   ===================================================================== */
+const firebaseConfig = {
+  apiKey: "PASTE_FIREBASE_CONFIG",
+  authDomain: "",
+  projectId: "",
+  appId: "",
 };
-// ========================================================
+/* ===================================================================== */
+const HAS_CONFIG = firebaseConfig.apiKey !== "PASTE_FIREBASE_CONFIG" && firebaseConfig.projectId !== "";
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut, setPersistence, browserLocalPersistence }
+  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, doc, onSnapshot, addDoc, updateDoc, deleteDoc, getDoc, query, where, orderBy, serverTimestamp, setDoc }
+  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const $ = id => document.getElementById(id);
 const inr = n => "₹" + Math.round(n).toLocaleString("en-IN");
 const monthLabel = (y,m) => new Date(y,m,1).toLocaleString("en-IN",{month:"long",year:"numeric"});
+const esc = s => String(s??"").replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
-let entries = [];
+function showScreen(id){
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+  $(id).classList.add("active");
+}
 
-function parseCsv(text){
-  const rows=[]; let row=[], field="", inQ=false;
-  for(let i=0;i<text.length;i++){
-    const c=text[i];
-    if(inQ){
-      if(c==='"'){ if(text[i+1]==='"'){field+='"';i++;} else inQ=false; }
-      else field+=c;
-    } else {
-      if(c==='"') inQ=true;
-      else if(c===","){row.push(field);field="";}
-      else if(c==="\n"){row.push(field);rows.push(row);row=[];field="";}
-      else if(c!=="\r") field+=c;
+let state = { auth:null, email:"", role:"resident", home:null, me:null, entries:[], meta:null, requests:[], residents:[], myRequest:null };
+
+/* ---------- boot ---------- */
+if(!HAS_CONFIG){ showScreen("screen-setup"); }
+else {
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+  // Keep auth only in memory/ sessionStorage — nothing persistent on the phone.
+  setPersistence(auth, browserLocalPersistence).catch(()=>{});
+  boot();
+}
+
+function boot(){
+  const auth = getAuth();
+  const db = getFirestore();
+  onAuthStateChanged(auth, async (user)=>{
+    state.auth = user;
+    if(!user){
+      wipeLocalState();
+      showScreen("screen-signin");
+      return;
     }
+    state.email = user.email.toLowerCase();
+    const res = await getDoc(doc(db,"residents",state.email));
+    if(!res.exists){
+      showScreen("screen-denied");
+      return;
+    }
+    state.me = { ...res.data(), email: state.email };
+    state.role = state.me.role === "admin" ? "admin" : "resident";
+    state.home = state.me.home ?? null;
+    wireLive(db);
+    showScreen("screen-app");
+    renderAll();
+  });
+  $("btn-signin").onclick = async ()=>{
+    const prov = new GoogleAuthProvider();
+    prov.setCustomParameters({ prompt:"select_account" });
+    try{ await signInWithPopup(auth, prov); }
+    catch(e){ console.error("sign-in failed", e.message); }
+  };
+  $("btn-signout").onclick = ()=> signOut(auth);
+  $("btn-signout-denied").onclick = ()=> signOut(auth);
+  wireAdmin(db);
+}
+
+function wipeLocalState(){
+  state.entries=[]; state.requests=[]; state.residents=[]; state.meta=null; state.me=null; state.home=null; state.role="resident";
+}
+
+/* ---------- live listeners ---------- */
+function wireLive(db){
+  onSnapshot(collection(db,"entries"), snap=>{
+    state.entries = snap.docs.map(d=>({id:d.id, ...(d.data())})).sort((a,b)=>(a.date||"").localeCompare(b.date||"")||(a.createdAt?.toMillis?.()||0)-(b.createdAt?.toMillis?.()||0));
+    renderAll();
+  });
+  onSnapshot(doc(db,"funds","meta"), snap=>{
+    state.meta = snap.data() || {buildingName:"Building Fund", homes:8, monthlyDue:1000};
+    renderAll();
+  });
+  if(state.role==="admin"){
+    onSnapshot(collection(db,"requests"), snap=>{
+      state.requests = snap.docs.map(d=>({id:d.id, ...d.data()})).sort((a,b)=>b.at?.toMillis?.()||0 - (a.at?.toMillis?.()||0));
+      renderInbox();
+    });
+    onSnapshot(collection(db,"residents"), snap=>{
+      state.residents = snap.docs.map(d=>({email:d.id, ...d.data()})).sort((a,b)=>(a.name||"").localeCompare(b.name||""));
+      renderResidents();
+    });
+  } else {
+    onSnapshot(query(collection(db,"requests"), where("email","==",state.email), where("resolved","==",false)), snap=>{
+      state.myRequest = snap.docs.length ? {...snap.docs[0].data(), email:state.email} : null;
+      renderMyHome();
+    });
   }
-  if(field!==""||row.length){row.push(field);rows.push(row);}
-  return rows.filter(r=>r.some(v=>v.trim()!==""));
 }
 
-function colIndex(name,row){
-  const k=name.trim().toLowerCase();
-  const i=row.findIndex(c=>c.trim().toLowerCase().replace(/[^a-z]/g,"").includes(k.replace(/[^a-z]/g,"")));
-  return i;
+/* ---------- main render ---------- */
+function renderAll(){
+  renderDashboard();
+  if(state.role==="resident" && state.home!=null) renderMyHome();
+  if(state.role==="admin") renderInbox();
 }
 
-function parseDate(s){
-  s=String(s).trim();
-  let m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
-  if(m) return new Date(+m[1],+m[2]-1,+m[3]);
-  m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})/);
-  if(m){ let y=+m[3]; if(y<100)y+=2000; return new Date(y,+m[2]-1,+m[1]); }
-  m=s.match(/^(\d{1,2})[ \t]+([A-Za-z]{3,})[ \t]+(\d{4})/);
-  if(m){
-    const mon=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
-    const mi=mon.indexOf(m[2].slice(0,3).toUpperCase());
-    if(mi>=0) return new Date(+m[3],mi,+m[1]);
-  }
-  return null;
+function norm(e){
+  const d = e.date instanceof Date ? e.date : new Date(e.date+"T00:00:00");
+  return { id:e.id, date:d, type:e.type, home:e.home??null, amount:+e.amount||0, desc:e.description||"", ref:e.reference||"", by:e.by||"" };
 }
 
-function parseRows(rows){
-  if(rows.length<2) return [];
-  const head=rows[0];
-  const iDate=head.findIndex(c=>/date/i.test(c));
-  const iType=head.findIndex(c=>/type|entry/i.test(c));
-  const iHome=head.findIndex(c=>/home/i.test(c));
-  const iAmt =head.findIndex(c=>/amount/i.test(c));
-  const iDesc=head.findIndex(c=>/desc|note/i.test(c));
-  if(iDate<0||iAmt<0||iType<0) return [];
-  const out=[];
-  for(const r of rows.slice(1)){
-    const date=parseDate(r[iDate]);
-    const amt=parseFloat(String(r[iAmt]||"").replace(/[^0-9.\-]/g,""));
-    const typeRaw=String(r[iType]||"").trim().toLowerCase();
-    if(!date||!isFinite(amt)||amt===0) continue;
-    const type=/exp|spend/.test(typeRaw)?"expense":/col|incom|dues|received/.test(typeRaw)?"collected":null;
-    if(!type) continue;
-    const home=parseInt(String(r[iHome]||"").trim(),10);
-    const rawRef=String(r[r.length-1]||"").trim();
-  out.push({date,type,home:isFinite(home)?home:null,amount:amt,desc:String(r[iDesc]||"").trim(),ref:rawRef.indexOf("http")===0?rawRef:""});
-  }
-  out.sort((a,b)=>a.date-b.date);
-  return out;
-}
+function renderDashboard(){
+  const meta = state.meta || {buildingName:"Building Fund", homes:8, monthlyDue:1000};
+  const entries = state.entries.map(norm);
+  const HOMES = meta.homes||8, DUE = meta.monthlyDue||1000;
+  const now = new Date();
+  const curKey = now.getFullYear()*12+now.getMonth();
+  const expected = HOMES*DUE;
+  const totalC = entries.filter(e=>e.type==="collected").reduce((s,e)=>s+e.amount,0);
+  const totalX = entries.filter(e=>e.type==="expense").reduce((s,e)=>s+e.amount,0);
+  const balance = totalC-totalX;
 
-function render(){
-  const now=new Date();
-  const curKey=now.getFullYear()*12+now.getMonth();
-  const totalCollected=entries.filter(e=>e.type==="collected").reduce((s,e)=>s+e.amount,0);
-  const totalExpensed =entries.filter(e=>e.type==="expense").reduce((s,e)=>s+e.amount,0);
-  const balance=totalCollected-totalExpensed;
-  const expected=CONFIG.HOMES*CONFIG.MONTHLY_DUE;
-
-  // this month
-  const thisMonth=entries.filter(e=>{const k=e.date.getFullYear()*12+e.date.getMonth();return k===curKey;});
-  const perHome={};
-  for(let i=1;i<=CONFIG.HOMES;i++)perHome[i]=0;
-  let mCollected=0,mExpensed=0,mExpenseCount=0;
+  const thisMonth = entries.filter(e=>e.date.getFullYear()*12+e.date.getMonth()===curKey);
+  const perHome = {};
+  for(let i=1;i<=HOMES;i++) perHome[i]=0;
+  let mC=0,mX=0,mXn=0;
   for(const e of thisMonth){
-    if(e.type==="collected"){mCollected+=e.amount;if(e.home&&perHome[e.home]!==undefined)perHome[e.home]+=e.amount;}
-    else{mExpensed+=e.amount;mExpenseCount++;}
+    if(e.type==="collected"){ mC+=e.amount; if(e.home&&perHome[e.home]!==undefined) perHome[e.home]+=e.amount; }
+    else { mX+=e.amount; mXn++; }
   }
-  const dueHomes=Object.values(perHome).filter(v=>v===0).length;
-  const dueAmount=Object.values(perHome).reduce((s,v)=>s+Math.max(0,CONFIG.MONTHLY_DUE-v),0);
+  const dueHomes = Object.values(perHome).filter(v=>v===0).length;
+  const dueAmt = Object.values(perHome).reduce((s,v)=>s+Math.max(0,DUE-v),0);
 
-  $("c-balance").textContent=inr(balance);
-  $("c-balance").className="value "+(balance>=0?"green":"red");
-  $("c-collected").textContent=inr(mCollected);
-  $("c-collected-note").textContent="of "+inr(expected)+" expected · "+monthLabel(now.getFullYear(),now.getMonth());
-  $("c-expensed").textContent=inr(mExpensed);
-  $("c-expensed-note").textContent="on "+mExpenseCount+" entr"+(mExpenseCount===1?"y":"ies");
-  $("c-due").textContent=inr(dueAmount);
-  $("c-due-note").textContent="from "+dueHomes+" home"+(dueHomes===1?"":"s");
+  $("title").textContent = meta.buildingName||"Building Fund";
+  $("subtitle").textContent = HOMES+" homes × "+inr(DUE)+" / month";
+  $("c-balance").textContent = inr(balance);
+  $("c-balance").className = "value "+(balance>=0?"green":"red");
+  $("c-collected").textContent = inr(mC);
+  $("c-collected-note").textContent = "of "+inr(expected)+" expected · "+monthLabel(now.getFullYear(),now.getMonth());
+  $("c-expensed").textContent = inr(mX);
+  $("c-expensed-note").textContent = "on "+mXn+" entr"+(mXn===1?"y":"ies");
+  $("c-due").textContent = inr(dueAmt);
+  $("c-due-note").textContent = "from "+dueHomes+" home"+(dueHomes===1?"":"s");
 
   // tiles
-  const tiles=$("tiles"); tiles.innerHTML="";
-  $("who-tile-title").textContent="Who's paid — "+monthLabel(now.getFullYear(),now.getMonth());
-  for(let i=1;i<=CONFIG.HOMES;i++){
+  const tiles = $("tiles"); tiles.innerHTML="";
+  $("who-tile-title").textContent = "Who's paid — "+monthLabel(now.getFullYear(),now.getMonth());
+  for(let i=1;i<=HOMES;i++){
     const v=perHome[i];
-    const cls=v>=CONFIG.MONTHLY_DUE?"paid":(v>0?"partial":"unpaid");
-    const st=v>=CONFIG.MONTHLY_DUE?"Paid":(v>0?"Partial":"Not yet");
+    const cls=v>=DUE?"paid":(v>0?"partial":"unpaid");
+    const st=v>=DUE?"Paid":(v>0?"Partial":"Not yet");
     tiles.insertAdjacentHTML("beforeend",
       '<div class="tile '+cls+'"><div class="h">Home '+i+'</div><div class="amt">'+inr(v)+'</div><div class="st">'+st+'</div></div>');
   }
 
-  // monthly summary (last 12 months incl. current)
+  // monthly summary
   const byMonth={};
   for(const e of entries){
     const k=e.date.getFullYear()+"-"+(e.date.getMonth()+1);
     byMonth[k]=byMonth[k]||{c:0,x:0};
     if(e.type==="collected")byMonth[k].c+=e.amount; else byMonth[k].x+=e.amount;
   }
-  const keys=Object.keys(byMonth).sort();
-  const last12=keys.slice(-12);
-  const table=$("months");
-  let head="<tr><th>Month</th><th>Collected</th><th>Spent</th><th>Net</th><th>Closing</th><th>Collected vs "+inr(expected)+"</th></tr>";
+  const last12=Object.keys(byMonth).sort().slice(-12);
+  const openBal=entries.filter(e=>last12.length&&(e.date.getFullYear()+"-"+(e.date.getMonth()+1))<last12[0]).reduce((s,e)=>s+(e.type==="collected"?e.amount:-e.amount),0);
   let cum=0, body="";
-  const openBal=entries.filter(e=>last12.length && (e.date.getFullYear()+"-"+(e.date.getMonth()+1))<last12[0]).reduce((s,e)=>s+(e.type==="collected"?e.amount:-e.amount),0);
+  const head="<tr><th>Month</th><th>Collected</th><th>Spent</th><th>Net</th><th>Closing</th><th>Collected vs "+inr(expected)+"</th></tr>";
   for(const k of last12){
-    const [y,mm]=k.split("-");
-    const row=byMonth[k]; cum+=row.c-row.x;
-    const closing=openBal+cum;
-    const net=row.c-row.x;
-    const pct=Math.min(100,Math.round(row.c/expected*100));
+    const [y,mm]=k.split("-"); const row=byMonth[k]; cum+=row.c-row.x;
+    const net=row.c-row.x; const pct=Math.min(100,Math.round(row.c/expected*100));
     body+="<tr><td>"+monthLabel(+y,+mm-1)+"</td><td>"+inr(row.c)+"</td><td>"+inr(row.x)+"</td>"+
-      "<td class='"+(net>=0?"pos":"neg")+"'>"+(net>=0?"+":"")+inr(net)+"</td><td>"+inr(closing)+"</td>"+
+      "<td class='"+(net>=0?"pos":"neg")+"'>"+(net>=0?"+":"")+inr(net)+"</td><td>"+inr(openBal+cum)+"</td>"+
       "<td><div class='prog'><i style='width:"+pct+"%'></i></div></td></tr>";
   }
-  table.innerHTML=head+body;
+  $("months").innerHTML = entries.length ? head+body : '<tr><td colspan="6" style="text-align:center;color:var(--muted)">No entries yet.</td></tr>';
 
-  // chart: last 180 days
-  const chart=$("chart");
+  // chart (last 180 days)
   const daily={};
   for(const e of entries){
     const d=e.date.toISOString().slice(0,10);
@@ -306,19 +474,16 @@ function render(){
   }
   const days=Object.keys(daily).sort();
   const winStart=new Date(now.getTime()-180*864e5);
-  let cum2=0; const pts=[];
-  const preWin=entries.filter(e=>e.date<winStart).reduce((s,e)=>s+(e.type==="collected"?e.amount:-e.amount),0);
-  cum2=preWin;
-  let lastDay=null;
+  let cum2=entries.filter(e=>e.date<winStart).reduce((s,e)=>s+(e.type==="collected"?e.amount:-e.amount),0);
+  const pts=[]; let lastDay=null;
   for(const d of days){
     if(d<winStart.toISOString().slice(0,10)){cum2+=daily[d];continue;}
     cum2+=daily[d];
     const [Y,M,DD]=d.split("-");
-    pts.push({date:new Date(+Y,+M-1,+DD),bal:cum2});
-    lastDay=d;
+    pts.push({date:new Date(+Y,+M-1,+DD),bal:cum2}); lastDay=d;
   }
-  // carry the flat line to today
   if(!lastDay||lastDay<now.toISOString().slice(0,10)) pts.push({date:now,bal:cum2});
+  const chart=$("chart");
   if(pts.length>=2){
     const W=680,H=220,pl=54,pr=10,pt=14,pb=26;
     const lo=Math.min(0,...pts.map(p=>p.bal)), hi=Math.max(0,...pts.map(p=>p.bal));
@@ -328,11 +493,9 @@ function render(){
     let grid="",gline="";
     for(let i=0;i<=3;i++){
       const v=lo+i*span/3, gy=y(v);
-      grid+='<line x1="'+pl+'" y1="'+gy+'" x2="'+(W-pr)+'" y2="'+gy+'" stroke="#eef1f5"/>'+
-            '<text x="'+(pl-6)+'" y="'+(gy+4)+'" text-anchor="end" font-size="10" fill="#8a97a8">'+Math.round(v/1000)+"k</text>";
+      grid+='<line x1="'+pl+'" y1="'+gy+'" x2="'+(W-pr)+'" y2="'+gy+'" stroke="#eef1f5"/><text x="'+(pl-6)+'" y="'+(gy+4)+'" text-anchor="end" font-size="10" fill="#8a97a8">'+Math.round(v/1000)+"k</text>";
       if(Math.abs(v)<1) gline='<line x1="'+pl+'" y1="'+y(0)+'" x2="'+(W-pr)+'" y2="'+y(0)+'" stroke="#c8d2de" stroke-dasharray="4 4"/>';
     }
-    // month ticks
     let ticks="";
     let d2=new Date(winStart.getFullYear(),winStart.getMonth()+1,1);
     if(d2<winStart)d2=new Date(winStart.getFullYear(),winStart.getMonth(),1);
@@ -342,9 +505,8 @@ function render(){
     }
     const line=pts.map(p=>x(p.date.getTime())+","+y(p.bal)).join(" ");
     const area="M "+pl+" "+y(lo)+" L "+line.replace(/ /g," L ")+" L "+x(now.getTime())+" "+y(lo)+" Z";
-    chart.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" class="chart">'+
-      '<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">'+
-      '<stop offset="0" stop-color="#2f6fed" stop-opacity=".18"/><stop offset="1" stop-color="#2f6fed" stop-opacity="0"/></linearGradient></defs>'+
+    chart.innerHTML='<svg viewBox="0 0 '+W+' '+H+'">'+
+      '<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6fed" stop-opacity=".18"/><stop offset="1" stop-color="#2f6fed" stop-opacity="0"/></linearGradient></defs>'+
       grid+gline+
       '<path d="'+area+'" fill="url(#g)"/>'+
       '<polyline points="'+line+'" fill="none" stroke="#2f6fed" stroke-width="2.5" stroke-linejoin="round"/>'+
@@ -356,39 +518,178 @@ function render(){
   const rec=entries.slice(-8).reverse();
   $("recent").innerHTML=rec.map(e=>{
     const isIn=e.type==="collected";
+    const confirmed = e.confirmations && Object.keys(e.confirmations).length;
+    const disputed = e.disputes && Object.keys(e.disputes).length;
+    let chips="";
+    if(isIn&&confirmed) chips+='<span class="chip ok">✓ confirmed</span>';
+    if(disputed) chips+='<span class="chip bad">disputed</span>';
     const homeTag=e.home?" · Home "+e.home:"";
-    const ref=e.ref?' · <a href="'+e.ref+'" target="_blank" style="color:var(--accent)">receipt</a>':'';
+    const ref=e.ref?' · <a href="'+esc(e.ref)+'" target="_blank" style="color:var(--accent)">receipt</a>':"";
+    const by=e.by?' · by '+esc(e.by):"";
     return '<li><div class="badge '+(isIn?"in":"out")+'">'+(isIn?"↓":"↑")+'</div>'+
-      '<div class="what">'+(e.desc||e.type+homeTag)+'<div class="d">'+e.date.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})+homeTag+ref+'</div></div>'+
+      '<div class="what">'+(esc(e.desc)||(isIn?"Collected":"Expense"))+chips+
+      '<div class="d">'+e.date.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})+homeTag+by+ref+'</div></div>'+
       '<div class="sum '+(isIn?"in":"out")+'">'+(isIn?"+":"−")+inr(e.amount)+'</div></li>';
   }).join("") || '<li><div class="what">No entries yet.</div></li>';
 
+  // foot
   const lastDate=entries.length?entries[entries.length-1].date:null;
-  $("foot").innerHTML="Ledger data lives in a Google Sheet, edited only by the treasurer.<br>"+
+  $("foot").innerHTML="Data lives in the cloud (Firebase), signed in as <b>"+esc(state.email)+"</b><br>"+
     (lastDate?"Last entry: "+lastDate.toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"})+" · ":"")+
-    "View the <a href=\"https://docs.google.com/spreadsheets/d/"+CONFIG.SHEET_ID+"/gviz/tq?sheet="+encodeURIComponent(CONFIG.SHEET_NAME)+"&tqx=out:csv\" target=\"blank\">raw data</a> anytime.";
-
-  $("main").classList.remove("hidden");
+    "Nothing is stored on this phone.";
 }
 
-(async function(){
-  if(!CONFIG.SHEET_ID||CONFIG.SHEET_ID.indexOf("PASTE")===0){
-    $("setup").classList.remove("hidden"); return;
+/* ---------- resident: my home ---------- */
+function renderMyHome(){
+  if(state.home==null) { $("myhome-sec").hidden=true; return; }
+  $("myhome-sec").hidden=false;
+  const meta=state.meta||{monthlyDue:1000};
+  const DUE=meta.monthlyDue||1000;
+  const now=new Date();
+  const curKey=now.getFullYear()*12+now.getMonth();
+  const mine=state.entries.map(norm).filter(e=>e.type==="collected"&&e.home===state.home&&e.date.getFullYear()*12+e.date.getMonth()===curKey);
+  const total=mine.reduce((s,e)=>s+e.amount,0);
+  let items = mine.map(e=>{
+    const cf = e.confirmations && e.confirmations[state.email];
+    const dp = e.disputes && e.disputes[state.email];
+    return '<li style="display:flex;gap:8px;align-items:center;padding:8px 2px;border-bottom:1px solid var(--line);font-size:13.5px">'+
+      '<span style="flex:1">'+esc(e.desc||"Collected")+' <span style="color:var(--muted)">'+e.date.toLocaleDateString("en-IN",{day:"numeric",month:"short"})+'</span>'+
+      (cf?' <span class="chip ok">✓ you confirmed</span>':dp?' <span class="chip bad">disputed</span>':"")+
+      '</span>'+
+      '<b style="font-variant-numeric:tabular-nums">'+inr(e.amount)+'</b>'+
+      (cf?"":
+        '<button class="btn small" data-act="confirm" data-id="'+e.id+'" data-amt="'+e.amount+'">Confirm paid</button>'+
+        '<button class="btn small danger" data-act="dispute" data-id="'+e.id+'">Dispute</button>')+
+      '</li>';
+  }).join("");
+  const nudge = total<DUE && !state.myRequest ?
+    '<button class="btn primary" id="btn-nudge" style="margin-top:10px">I paid, not recorded yet — ping admin</button>':
+    (state.myRequest?'<div style="margin-top:10px;font-size:13px;color:var(--amber)">⏳ You asked the admin to record '+inr(state.myRequest.amount||DUE)+(esc(state.myRequest.note)?' — '+esc(state.myRequest.note):'')+". They'll get a ping.</div>":'');
+  $("myhome").innerHTML='<div style="font-size:13.5px;margin-bottom:8px">Home '+state.home+' · this month: <b>'+inr(total)+'</b> of '+inr(DUE)+(total>=DUE?' <span class="chip ok">Paid up ✓</span>':'')+'</div>'+
+    (items? '<ul class="list" style="margin-top:4px">'+items+'</ul>' : '<div class="empty">No payments recorded for your home this month yet.</div>')+
+    nudge;
+
+  document.querySelectorAll("#myhome [data-act]").forEach(b=>b.onclick=async()=>{
+    const db=getFirestore(); const id=b.dataset.id;
+    try{
+      if(b.dataset.act==="confirm"){
+        await updateDoc(doc(db,"entries",id),{"confirmations/"+state.email}:true);
+      } else {
+        const reason=prompt("What's wrong with this entry? (admin will see it in their inbox)");
+        if(!reason) return;
+        await updateDoc(doc(db,"entries",id),{"disputes/"+state.email}:{reason, at:serverTimestamp()});
+      }
+      renderAll(); // snapshot will also refresh
+    }catch(err){ alert("Couldn't update: "+err.message); }
+  });
+  const nb=$("btn-nudge");
+  if(nb) nb.onclick=async()=>{
+    const note=prompt("Note for the admin (optional):");
+    await addDoc(collection(getFirestore(),"requests"),{
+      email:state.email, home:state.home, amount:DUE, note:note||"", resolved:false, at:serverTimestamp()
+    });
+  };
+}
+
+/* ---------- admin: residents ---------- */
+function renderResidents(){
+  const ul=$("resident-list");
+  ul.innerHTML = state.residents.length ? state.residents.map(r=>
+    '<li><span class="name">'+esc(r.name||r.email)+(r.role==="admin"?' <span class="chip warn">admin</span>':"")+'</span>'+
+    '<span class="meta2">'+esc(r.email)+(r.home?" · Home "+r.home:"")+'</span>'+
+    '<button class="btn small danger" data-del="'+esc(r.email)+'">Remove</button></li>'
+  ).join("") : '<li class="empty">No residents yet.</li>';
+  ul.querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{
+    if(!confirm('Remove '+b.dataset.del+'? Their access ends immediately.')) return;
+    await deleteDoc(doc(getFirestore(),"residents",b.dataset.del));
+  });
+}
+
+/* ---------- admin: inbox (requests + disputes) ---------- */
+function renderInbox(){
+  const pending = state.requests.filter(r=>!r.resolved);
+  const disputed = state.entries.map(norm).filter(e=>e.disputes&&Object.keys(e.disputes).length);
+  const n=pending.length+disputed.length;
+  const badge=$("inbox-badge");
+  badge.hidden = n===0; badge.textContent = n;
+  $("inbox-empty").hidden = n!==0;
+  let html="";
+  for(const r of pending){
+    html+='<div style="padding:10px 2px;border-bottom:1px solid var(--line);font-size:13.5px">'+
+      '<b>'+esc(r.email)+'</b> (Home '+ (r.home??'?') +') says they paid '+inr(r.amount||0)+(r.note?' — <i>'+esc(r.note)+'</i>':'')+'</div>'+
+      '<div class="formrow"><button class="btn small primary" data-req="'+r.id+'" data-rec="1">Record it</button>'+
+      '<button class="btn small" data-req="'+r.id+'" data-rec="0">Just mark resolved</button></div></div>';
   }
-  $("title").textContent=CONFIG.BUILDING_NAME;
-  $("subtitle").textContent=CONFIG.HOMES+" homes × "+inr(CONFIG.MONTHLY_DUE)+" / month";
-  try{
-    const url="https://docs.google.com/spreadsheets/d/"+CONFIG.SHEET_ID+"/gviz/tq?sheet="+
-      encodeURIComponent(CONFIG.SHEET_NAME)+"&tqx=out:csv&_="+Date.now();
-    const res=await fetch(url,{cache:"no-store"});
-    if(!res.ok) throw new Error("HTTP "+res.status);
-    entries=parseRows(parseCsv(await res.text()));
-    render();
-  }catch(err){
-    $("error").classList.remove("hidden");
-    console.error(err);
+  for(const e of disputed){
+    for(const [em,d] of Object.entries(e.disputes)){
+      html+='<div style="padding:10px 2px;border-bottom:1px solid var(--line);font-size:13.5px">'+
+        '<span class="chip bad">dispute</span> <b>'+esc(em)+'</b> disputes: '+(e.desc||"entry")+ ' — <i>'+esc(d.reason)+'</i></div>'+
+        '<div class="formrow"><button class="btn small primary" data-fix="'+e.id+'" data-email="'+esc(em)+'">Resolved — remove flag</button></div></div>';
+    }
   }
-})();
+  $("inbox").innerHTML=html;
+  $("inbox").querySelectorAll("[data-req]").forEach(b=>b.onclick=async()=>{
+    const db=getFirestore(); const req=state.requests.find(x=>x.id===b.dataset.req);
+    if(b.dataset.rec==="1" && req){
+      // prefill the entry form
+      $("e-type").value="collected"; $("e-home").value=req.home||""; $("e-amt").value=req.amount||""; $("e-desc").value=req.note||("Payment from "+req.email);
+      switchTab("rec");
+    }
+    await updateDoc(doc(db,"requests",b.dataset.req),{resolved:true});
+  });
+  $("inbox").querySelectorAll("[data-fix]").forEach(b=>b.onclick=async()=>{
+    await updateDoc(doc(getFirestore(),"entries",b.dataset.fix),{"disputes/"+b.dataset.email}:null);
+  });
+}
+
+/* ---------- admin: forms ---------- */
+function wireAdmin(db){
+  document.querySelectorAll(".tabs .btn").forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+  $("form-entry").onsubmit=async ev=>{
+    ev.preventDefault();
+    const db=getFirestore();
+    const type=$("e-type").value, date=$("e-date").value, home=$("e-home").value, amt=+$("e-amt").value;
+    const description=$("e-desc").value.trim(), reference=$("e-ref").value.trim();
+    if(!date||!amt) return;
+    try{
+      await addDoc(collection(db,"entries"),{
+        type, date, home: home?+home:null, amount:amt, description, reference,
+        by:state.email, createdAt:serverTimestamp()
+      });
+      $("e-amt").value=""; $("e-desc").value=""; $("e-ref").value=""; $("e-home").value="";
+      $("entry-status").textContent="Saved ✓"; setTimeout(()=>$("entry-status").textContent="",2500);
+      ev.target.reset(); $("e-date").value=todayStr();
+    }catch(e){ $("entry-status").textContent="Failed: "+e.message; }
+  };
+  $("form-resident").onsubmit=async ev=>{
+    ev.preventDefault();
+    const email=$("r-email").value.trim().toLowerCase(), name=$("r-name").value.trim();
+    const home=$("r-home").value, role=$("r-role").value;
+    if(!email||!name) return;
+    try{
+      await setDoc(doc(db,"residents",email),{name, role, home:home?+home:null, at:serverTimestamp()});
+      ev.target.reset();
+    }catch(e){ alert("Couldn't add: "+e.message); }
+  };
+  $("btn-csv").onclick=()=>{
+    const rows=[["Date","Type","Home","Amount","Description","By","Receipt"]];
+    for(const e of state.entries.map(norm)){
+      rows.push([e.date.toISOString().slice(0,10), e.type, e.home??"", e.amount, e.desc, e.by, e.ref]);
+    }
+    const csv=rows.map(r=>r.map(c=>'"'+String(c??"").replace(/"/g,'""')+'"').join(",")).join("\n");
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
+    a.download="building-fund-ledger.csv"; a.click();
+  };
+  $("e-date").value=todayStr();
+}
+
+function switchTab(t){
+  document.querySelectorAll(".tabs .btn").forEach(b=>b.classList.toggle("active",b.dataset.tab===t));
+  for(const id of ["rec","res","inbox","export"]) $("tab-"+id).hidden = id!==t;
+}
+
+function todayStr(){ const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
 </script>
 </body>
 </html>

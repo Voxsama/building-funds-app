@@ -1,71 +1,67 @@
-# Building Fund dashboard — setup
+# Building Fund — Gmail-gated web app: setup
 
-Two one-time steps: (A) point the dashboard at your Google Sheet, (B) publish it so residents can open it anytime. After that, your only typing is one row per cash event.
+**How it works:** residents open one link and sign in with the Gmail you registered for them. The ledger lives in the cloud (Firebase, free tier) — **nothing is stored on any phone**, so a phone format loses nothing. When someone moves out, you delete their Gmail in the admin panel → their access ends the next time they open the app.
 
-## A. Create the Google Sheet
+Roles:
+- **admin** (you + committee): records entries, manages residents, sees the inbox of "I paid" pings and disputes, exports CSV.
+- **resident**: views the live dashboard, confirms their own payments, disputes, or pings "I paid, not recorded."
 
-1. Go to **sheets.new** and name it `Building Fund Ledger`.
-2. Rename the first tab to `Ledger` (double-click the tab at the bottom).
-3. Paste the header row and your first entries. The 6 columns, in this order:
+## One-time setup (~15 min)
 
-   | Date | Type | Home | Amount | Description | Reference |
-   |---|---|---|---|---|---|
+### 1. Create the Firebase project
+1. Go to **console.firebase.google.com** → **Add project** → any name (e.g. `building-fund`).
+2. In the left menu: **Build → Authentication → Get started** → **Sign-in method** tab → turn on **Google**. (Add your Gmail there as a "Test user" so you can test.)
+3. **Build → Firestore Database → Create database** → **Start in production mode** → pick location (e.g. `asia-south1`).
+4. **Build → Firestore → Rules** → paste the entire contents of `RULES.txt` in this folder → **Publish**.
 
-   - **Date** — `YYYY-MM-DD` (or `DD/MM/YYYY`), e.g. `2026-12-01`.
-   - **Type** — `Collected` or `Expense`.
-   - **Home** — home number for `Collected`; leave blank for `Expense`.
-   - **Amount** — plain number, no ₹ or commas.
-   - **Description** — short note ("December dues", "Plastering 2nd floor").
-   - **Reference** — paste a photo link if you have one (optional). Tip: click the photo in the sheet → *Share → copy link*, then put it here.
-4. `ledger-template.csv` in this folder has a ready-made example you can paste.
-5. **Share it:** top-right *Share* → change to **Anyone with the link → Viewer**.
-6. Copy the **Sheet ID** from the URL:
-   `https://docs.google.com/spreadsheets/d/`**`THIS_PART_IS_THE_ID`**`/edit`
-
-## B. Point the dashboard at your sheet
-
-1. Open `index.html` in any code editor (VS Code, Notepad, etc.).
-2. Near the top, find this line:
+### 2. Put your Firebase config into the app
+1. **Project settings (gear icon) → General → Your apps → Web** → register a web app (any name).
+2. It shows a `firebaseConfig` object with `apiKey`, `authDomain`, `projectId`, `appId`.
+3. Open `index.html` in a code editor, find `PASTE_FIREBASE_CONFIG` and replace the whole object:
    ```js
-   SHEET_ID: "PASTE_GOOGLE_SHEET_ID_HERE",
+   const firebaseConfig = {
+     apiKey: "AIza...", authDomain: "building-fund-xxxxx.firebaseapp.com",
+     projectId: "building-fund-xxxxx", appId: "1:123:web:abc"
+   };
    ```
-   Replace the placeholder with your ID:
-   ```js
-   SHEET_ID: "1AbCdefGhIjKl...your-actual-id",
-   ```
-3. Also edit the other values on that same `CONFIG` block if they differ from your building:
-   - `HOMES: 8`
-   - `MONTHLY_DUE: 1000`
-   - `BUILDING_NAME: "Building Fund"`
-4. Save the file. Open it in a browser — your live dashboard should appear.
 
-## C. Publish to GitHub Pages (so residents get a link)
+### 3. Create the fund settings
+In **Build → Firestore → Data** → **Start collection** →
+- Collection ID: `funds`
+- Document ID: `meta`
+- Add fields: `buildingName` (string, e.g. "Building Fund"), `homes` (number, 8), `monthlyDue` (number, 1000)
 
-One-time:
+### 4. Register yourself as the first admin
+Still in Firestore → **Start collection**:
+- Collection ID: `residents`
+- Document ID: **your full gmail address, lowercase** (e.g. `you@gmail.com`)
+- Fields: `name` (string, "Admin"), `role` (string, `admin`), `home` (number, e.g. 1 — or skip it)
 
-1. Go to **github.com/new** and create an empty public repository (no README), e.g. `building-funds`.
-2. On your computer, inside this `Building Funds` folder:
+### 5. Publish the app
+1. Create an empty public repo on **github.com/new**, e.g. `building-funds-app`.
+2. From this folder in your terminal:
    ```
    git add .
-   git commit -m "building fund dashboard"
+   git commit -m "building fund app"
    git branch -M main
-   git remote add origin https://github.com/YOUR_USERNAME/building-funds.git
+   git remote add origin https://github.com/YOUR_USERNAME/building-funds-app.git
    git push -u origin main
    ```
-   *(Enter your GitHub username/password when asked.)*
-3. In the repo on github.com: **Settings → Pages → Build and deployment → Source: "Deploy from a branch" → select `main` / `(root)` → Save**.
-4. In a minute or two, a URL like `https://YOUR-USERNAME.github.io/building-funds/` goes live. That's the link you send to all 8 residents — view-only, no account needed.
+3. In the repo: **Settings → Pages → Build and deployment → Deploy from branch → `main` / `(root)` → Save**.
+4. Your live link: `https://YOUR_USERNAME.github.io/building-funds-app/`
 
-Keep your Google Sheet as the single source of truth; edit entries there and the dashboard updates the next time anyone opens the link.
+### 6. Register the residents
+Open the app, sign in as your admin Gmail → **Residents** tab → add each resident: their Gmail, name, home number. Add any committee member with role **admin**.
 
-## Day-to-day (all you do from now on)
+## Day-to-day
+- **Cash in** → Admin: *Record entry* → Collected, home #, 1000, "December dues".
+- **Spent** → Admin: *Record entry* → Expense, amount, description, paste the receipt photo link.
+- **Resident pings "I paid"** → you'll see it under **Inbox**; tap *Record it* (the form prefills).
+- **Resident disputes** → **Inbox** shows what; fix the entry or tap *Remove flag*.
+- **Month end** → do nothing; the dashboard flips months automatically from the dates.
+- **Someone moves out** → **Residents** tab → *Remove* their Gmail. Done.
 
-- Cash comes in from Home 3 → add one row: `2026-12-05, Collected, 3, 1000, December dues`.
-- You spend money → add one row: `2026-12-10, Expense, , 3450, Painting 3rd floor, <photo link>`.
-- **Month ends? Do nothing.** The dashboard works out "this month" from the dates automatically — it flips to the new month on the 1st by itself.
-
-## Rules that keep it transparent
-
-- Only you (the treasurer) can edit the sheet. Residents get the Pages link (read-only) or the raw-sheet link at the bottom of the dashboard.
-- Every expense row gets a photo link — that's the whole "no second thoughts" part.
-- Post the dashboard link in the residents' group chat so it's one tap away.
+## Notes
+- Everyone's data is viewable only by registered GMAILs; the Firestore rules (`RULES.txt`) enforce this server-side — a resident can't read what they shouldn't, and can only touch their own confirm/dispute flags.
+- The app signs out and keeps no persistent data on the phone (session-only auth), so "delete from their device" is satisfied: there's nothing on the device.
+- Firestore + Auth free tier is huge for 9 people and a few entries a month; you won't notice the bill (Spark plan = $0 up to generous limits).

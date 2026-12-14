@@ -1,0 +1,56 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // A Gmail is "registered" if a residents document exists for it.
+    function isRegistered(email) {
+      return request.auth != null
+        && get(/databases/$(database)/documents/residents/$(email)).exists;
+    }
+
+    // A Gmail is an admin if a residents document exists AND its role is admin.
+    function isAdmin(email) {
+      return request.auth != null
+        && get(/databases/$(database)/documents/residents/$(email)).data.role == 'admin';
+    }
+
+    // Who can use the app at all: registered residents (or admins).
+    match /residents/{email} {
+      allow read: if isRegistered(email);
+      allow create, update, delete: if isAdmin(request.auth.token.email);
+    }
+
+    // The ledger. Everyone registered can read.
+    //  - only admins add/remove whole entries
+    //  - a resident may only toggle their OWN confirmation/dispute flags
+    match /entries/{entryId} {
+      allow read: if isRegistered(request.auth.token.email);
+      allow create, delete: if isAdmin(request.auth.token.email);
+      allow update: if isAdmin(request.auth.token.email)
+        || ( isRegistered(request.auth.token.email)
+             && request.resource.data.diff(resource.data).affectedKeys()
+                  .hasOnly([
+                    'confirmations.' + request.auth.token.email,
+                    'disputes.' + request.auth.token.email
+                  ]) );
+    }
+
+    // Resident pings ("I paid, not recorded") + dispute notes.
+    match /requests/{reqId} {
+      allow create: if isRegistered(request.auth.token.email)
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.resolved == false;
+      allow read: if isAdmin(request.auth.token.email)
+        || ( isRegistered(request.auth.token.email)
+             && request.resource.data.email == request.auth.token.email );
+      allow update: if isAdmin(request.auth.token.email);
+      allow delete: if isAdmin(request.auth.token.email);
+    }
+
+    // Fund settings (building name, homes, monthly due).
+    match /funds/{doc} {
+      allow read: if isRegistered(request.auth.token.email);
+      allow write: if isAdmin(request.auth.token.email);
+    }
+  }
+}
