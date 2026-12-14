@@ -1,0 +1,60 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ----- helpers -----
+    function isAuth()    { return request.auth != null; }
+    function myEmail()   { return request.auth.token.email; }
+    function isAdmin() {
+      return isAuth()
+        && get(/databases/$(database)/documents/residents/$(myEmail())).data.role == 'admin';
+    }
+    function isRegistered() {
+      return isAuth()
+        && get(/databases/$(database)/documents/residents/$(myEmail())).exists;
+    }
+
+    // ----- residents registry: who may open the fund -----
+    // A person can read their own record; only admins create/remove/modify.
+    match /residents/{email} {
+      allow read: if isAdmin() || (isAuth() && email == myEmail());
+      allow write: if isAdmin();
+    }
+
+    // ----- self-serve access requests (residents sign up themselves) -----
+    // Only for their OWN email; admin approves by creating the residents doc.
+    match /requests/{email} {
+      allow create: if isAuth() && email == myEmail();
+      allow read:   if isAdmin() || (isAuth() && email == myEmail());
+      allow delete: if isAdmin();
+    }
+
+    // ----- the ledger -----
+    // Registered residents read; only admins add/remove entries.
+    // A resident may also toggle ONLY their own confirmation/dispute flags
+    // so they can cross-check "yes I paid this" against the admin's records.
+    match /entries/{entry} {
+      allow read: if isRegistered() || isAdmin();
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin()
+        || ( isRegistered()
+             && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+                   'confirmations.' + myEmail(),
+                   'disputes.' + myEmail()
+                 ]) );
+    }
+
+    // ----- "I paid, not recorded yet" pings from residents to the admin -----
+    match /pings/{ping} {
+      allow create: if isRegistered() && request.resource.data.email == myEmail();
+      allow read:   if isAdmin() || (isRegistered() && request.resource.data.email == myEmail());
+      allow update, delete: if isAdmin();
+    }
+
+    // ----- fund settings (building name, homes, monthly due) -----
+    match /funds/{doc} {
+      allow read: if isRegistered() || isAdmin();
+      allow write: if isAdmin();
+    }
+  }
+}

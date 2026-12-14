@@ -1,0 +1,4 @@
+{
+  "project": "bf-funds-app-1",
+  "firestore": { "rules": "firestore.rules" }
+}

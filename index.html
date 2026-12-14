@@ -78,36 +78,36 @@ td.neg{color:var(--red);font-weight:600}
 .chip.warn{background:var(--amber-soft);color:var(--amber)}
 svg{width:100%;height:auto;display:block}
 svg text{font-family:inherit}
-/* sign-in / denied / setup */
 .center{min-height:70vh;display:flex;align-items:center;justify-content:center;text-align:center}
-.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:32px 28px;max-width:420px}
-.box .logo{font-size:40px;margin-bottom:10px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:32px 28px;max-width:440px;text-align:left}
+.box .logo{font-size:40px;margin-bottom:10px;text-align:center}
 .box h2{font-size:18px;margin-bottom:6px}
 .box p{font-size:13.5px;color:var(--muted);margin-bottom:16px}
-.gbtn{display:inline-flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 18px;font-size:14.5px;font-weight:600;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.gbtn{display:inline-flex;align-items:center;justify-content:center;gap:9px;width:100%;background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 18px;font-size:14.5px;font-weight:600;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.06)}
 .gbtn:hover{background:var(--bg)}
-.gbtn svg{width:18px;height:18px}
+.gbtn svg{width:18px;height:18px;flex:0 0 auto}
 .setupbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;font-size:14px;max-width:560px}
 .setupbox ol{padding-left:18px;font-size:13.5px;line-height:1.8;margin-top:8px}
 .setupbox code{background:var(--bg);padding:1px 5px;border-radius:4px;font-size:12.5px}
 .foot{font-size:12px;color:var(--muted);text-align:center;margin-top:20px;line-height:1.7}
 .foot a{color:var(--accent);text-decoration:none}
-/* forms */
 form .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 form .full{grid-column:1/-1}
 label{font-size:12px;font-weight:600;color:var(--muted);display:block;margin-bottom:3px}
 input,select{width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 11px;font-size:14px;background:#fff;color:var(--ink);font-family:inherit}
 input:focus,select:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
 .formrow{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}
-/* admin: residents + inbox */
 .list{list-style:none}
-.list li{display:flex;gap:10px;align-items:center;padding:9px 2px;border-bottom:1px solid var(--line);font-size:13.5px}
+.list li{display:flex;gap:10px;align-items:center;padding:9px 2px;border-bottom:1px solid var(--line);font-size:13.5px;flex-wrap:wrap}
 .list li:last-child{border-bottom:none}
 .list .name{font-weight:600;flex:1}
 .list .meta2{color:var(--muted);font-size:12px}
 .tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
 .tabs .btn.active{background:var(--accent);border-color:var(--accent);color:#fff}
 .empty{color:var(--muted);font-size:13px;padding:8px 0}
+.inboxitem{padding:10px 2px;border-bottom:1px solid var(--line);font-size:13.5px}
+.inboxitem .formrow{margin-top:6px}
+.notice{background:var(--amber-soft);border:1px solid #f5dfc0;color:var(--amber);border-radius:10px;padding:10px 12px;font-size:13px;margin-top:10px}
 @media(max-width:480px){
   .tiles{grid-template-columns:repeat(2,1fr)}
   .cards{grid-template-columns:1fr}
@@ -123,8 +123,8 @@ input:focus,select:focus{outline:2px solid var(--accent-soft);border-color:var(-
     <div class="center">
       <div class="box">
         <div class="logo">🏢</div>
-        <h2 id="signin-title">Building Fund</h2>
-        <p id="signin-sub">Sign in with the Gmail registered by the building admin to view the fund.</p>
+        <h2 style="text-align:center">Building Fund</h2>
+        <p style="text-align:center">Sign in with your Gmail to view the building's fund.</p>
         <button class="gbtn" id="btn-signin">
           <svg viewBox="0 0 488 512"><path fill="#4285F4" d="M488 262.2c0-70.7-40.8-130.5-100.8-162.2l-15.1 112.7L288 244.9V105.5C339.3 77.2 398 57.3 464 57.3V0C415.9 0 341.1 6.4 290.1 41.5 239 6.4 186.4 0 121.7 0v57.3c66 0 117.2 19.5 167.2 55.1V245l-46.8 33.6L74 196.7C28.9 228.2 0 282 0 339.5 0 445 71.6 512 171.9 512c94.9 0 167.9-64.5 167.9-155.6 0-49.9-20.4-92.5-58.5-121.5l58.5-42z" fill="#FBBC05"/><path fill="#34A853" d="M464 57.3v-41C400 6.8 317.5 0 244 0V45c55 0 101.5 19.6 140.5 52.3z"/></svg>
           Sign in with Gmail
@@ -133,18 +133,29 @@ input:focus,select:focus{outline:2px solid var(--accent-soft);border-color:var(-
     </div>
   </div>
 
-  <!-- ============ DENIED ============ -->
-  <div id="screen-denied" class="screen">
+  <!-- ============ ACCESS REQUEST (signed in, not yet approved) ============ -->
+  <div id="screen-request" class="screen">
     <div class="center">
       <div class="box">
-        <div class="logo">🔒</div>
-        <h2>Access not granted</h2>
-        <p>This Gmail isn't registered for the building fund. Ask the building admin to add your Gmail (Admins → Residents). When you move out, the admin removes it and your access ends here — nothing on this phone is kept.</p>
-        <button class="btn small" id="btn-signout-denied">Use a different Gmail</button>
+        <div class="logo">📝</div>
+        <h2>Request access</h2>
+        <p id="req-intro">You're signed in as <b id="req-email"></b>. This Gmail isn't registered for the fund yet. Tell the admin your home number — they'll approve you and you'll get full view access.</p>
+        <form id="form-request">
+          <div class="grid">
+            <div><label>My home number</label><input type="number" id="rq-home" min="1" required placeholder="e.g. 3"></div>
+            <div><label>My name (optional)</label><input type="text" id="rq-name" placeholder="e.g. Rahul"></div>
+            <div class="full"><label>Note for admin (optional)</label><input type="text" id="rq-note" placeholder="e.g. new in home 3"></div>
+          </div>
+          <div class="formrow">
+            <button type="submit" class="btn primary">Send request to admin</button>
+            <span id="req-status" style="font-size:12.5px;color:var(--muted)"></span>
+          </div>
+        </form>
+        <div class="notice" id="req-pending" hidden>✅ Request sent. The admin will approve you — this screen updates automatically when they do. Sign in with the same Gmail; if a different one, ask them to use that one.</div>
+        <div style="margin-top:14px"><button class="btn small ghost" id="btn-signout-req">Use a different Gmail</button></div>
       </div>
     </div>
   </div>
-
 
   <!-- ============ SETUP (config missing) ============ -->
   <div id="screen-setup" class="screen">
@@ -221,10 +232,10 @@ input:focus,select:focus{outline:2px solid var(--accent-soft);border-color:var(-
       <ul class="act" id="recent"></ul>
     </div>
 
-    <!-- RESIDENT: my home -->
+    <!-- RESIDENT: my home cross-check -->
     <div class="section" id="myhome-sec" hidden>
       <h2>My home</h2>
-      <div class="hint">Cross-check with the admin's records.</div>
+      <div class="hint">Cross-check against the admin's records.</div>
       <div id="myhome"></div>
     </div>
 
@@ -233,8 +244,9 @@ input:focus,select:focus{outline:2px solid var(--accent-soft);border-color:var(-
       <div class="section">
         <div class="tabs">
           <button class="btn small active" data-tab="rec">＋ Record entry</button>
+          <button class="btn small" data-tab="req">Requests <span id="req-badge" class="chip warn" hidden>0</span></button>
+          <button class="btn small" data-tab="inbox">Pings <span id="ping-badge" class="chip warn" hidden>0</span></button>
           <button class="btn small" data-tab="res">Residents</button>
-          <button class="btn small" data-tab="inbox">Inbox <span id="inbox-badge" class="chip warn" hidden>0</span></button>
           <button class="btn small" data-tab="export">Export</button>
         </div>
 
@@ -255,8 +267,18 @@ input:focus,select:focus{outline:2px solid var(--accent-soft);border-color:var(-
           </form>
         </div>
 
+        <div id="tab-req" hidden>
+          <div class="hint">Self-serve sign-ups. Approve to grant view access; the fund ledger itself stays admin-only.</div>
+          <div id="req-list"></div>
+        </div>
+
+        <div id="tab-inbox" hidden>
+          <div class="hint">"I paid, not recorded" pings from residents, and disputes on entries.</div>
+          <div id="inbox"></div>
+        </div>
+
         <div id="tab-res" hidden>
-          <div class="hint">Remove a Gmail when someone moves out — their access ends immediately.</div>
+          <div class="hint">Manage who can open the fund. Remove a Gmail when someone moves out — their access ends immediately.</div>
           <form id="form-resident" class="grid">
             <div><label>Gmail (lowercase)</label><input type="email" id="r-email" placeholder="name@gmail.com" required></div>
             <div><label>Name</label><input type="text" id="r-name" required></div>
@@ -267,13 +289,8 @@ input:focus,select:focus{outline:2px solid var(--accent-soft);border-color:var(-
           <ul class="list" id="resident-list" style="margin-top:12px"></ul>
         </div>
 
-        <div id="tab-inbox" hidden>
-          <div class="hint" id="inbox-empty">No pending requests or disputes. 🎉</div>
-          <div id="inbox"></div>
-        </div>
-
         <div id="tab-export" hidden>
-          <div class="hint">Download the full ledger as CSV (for records / audit). The cloud is the official copy.</div>
+          <div class="hint">Download the full ledger as CSV (for records / audit). The cloud copy is the official one.</div>
           <button class="btn primary" id="btn-csv">Download ledger.csv</button>
         </div>
       </div>
@@ -285,7 +302,7 @@ input:focus,select:focus{outline:2px solid var(--accent-soft);border-color:var(-
 
 <script type="module">
 /* =====================================================================
-   1) PASTE YOUR FIREBASE CONFIG HERE (Project settings → Your apps → SDK)
+   FIREBASE CONFIG (your project bf-funds-app-1)
    ===================================================================== */
 const firebaseConfig = {
   apiKey: "AIzaSyCrCpAck_zFLWG5kf0NhGVPFdG7-pUtVos",
@@ -294,79 +311,103 @@ const firebaseConfig = {
   appId: "1:479457054933:web:24138b7cebfacbf316125c",
 };
 /* ===================================================================== */
-const HAS_CONFIG = firebaseConfig.apiKey !== "PASTE_FIREBASE_CONFIG" && firebaseConfig.projectId !== "";
+const HAS_CONFIG = firebaseConfig.apiKey && firebaseConfig.apiKey.startsWith("AIza") && firebaseConfig.projectId !== "";
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut, setPersistence, browserLocalPersistence }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, collection, doc, onSnapshot, addDoc, updateDoc, deleteDoc, getDoc, query, where, orderBy, serverTimestamp, setDoc }
+import { getFirestore, collection, doc, onSnapshot, addDoc, updateDoc, deleteDoc, getDoc, setDoc, query, where, orderBy, serverTimestamp }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const $ = id => document.getElementById(id);
 const inr = n => "₹" + Math.round(n).toLocaleString("en-IN");
 const monthLabel = (y,m) => new Date(y,m,1).toLocaleString("en-IN",{month:"long",year:"numeric"});
 const esc = s => String(s??"").replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-
 function showScreen(id){
   document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
   $(id).classList.add("active");
 }
 
-let state = { auth:null, email:"", role:"resident", home:null, me:null, entries:[], meta:null, requests:[], residents:[], myRequest:null };
+let state = { email:"", role:"resident", home:null, me:null, entries:[], meta:null, myRequest:null, myPings:[], reqs:[], pings:[], residents:[] };
 
 /* ---------- boot ---------- */
 if(!HAS_CONFIG){ showScreen("screen-setup"); }
 else {
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
-  const db = getFirestore(app);
-  // Keep auth only in memory/ sessionStorage — nothing persistent on the phone.
   setPersistence(auth, browserLocalPersistence).catch(()=>{});
   boot();
 }
 
 function boot(){
-  const auth = getAuth();
   const db = getFirestore();
-  onAuthStateChanged(auth, async (user)=>{
-    state.auth = user;
+  onAuthStateChanged(getAuth(), async (user)=>{
     if(!user){
-      wipeLocalState();
+      state.entries=[]; state.meta=null; state.me=null; state.home=null; state.role="resident"; state.myRequest=null; state.myPings=[];
       showScreen("screen-signin");
       return;
     }
     state.email = user.email.toLowerCase();
     const res = await getDoc(doc(db,"residents",state.email));
     if(!res.exists){
-      showScreen("screen-denied");
+      state.role="pending"; state.home=null; state.me=null;
+      showScreen("screen-request");
+      $("req-email").textContent = state.email;
+      wireRequest(db);
+      // watch for approval (live) + watch our pending request
+      onSnapshot(doc(db,"residents",state.email), snap=>{
+        if(snap.exists){
+          state.role = snap.data().role==="admin" ? "admin" : "resident";
+          state.home = snap.data().home ?? null;
+          state.me = { ...snap.data(), email: state.email };
+          showScreen("screen-app");
+          wireLive(db);
+          renderAll();
+        }
+      });
+      onSnapshot(doc(db,"requests",state.email), snap=>{
+        $("req-pending").hidden = !snap.exists();
+        $("form-request").style.display = snap.exists() ? "none" : "";
+      });
       return;
     }
     state.me = { ...res.data(), email: state.email };
-    state.role = state.me.role === "admin" ? "admin" : "resident";
+    state.role = state.me.role==="admin" ? "admin" : "resident";
     state.home = state.me.home ?? null;
-    wireLive(db);
     showScreen("screen-app");
+    wireLive(db);
     renderAll();
   });
   $("btn-signin").onclick = async ()=>{
     const prov = new GoogleAuthProvider();
     prov.setCustomParameters({ prompt:"select_account" });
-    try{ await signInWithPopup(auth, prov); }
+    try{ await signInWithPopup(getAuth(), prov); }
     catch(e){ console.error("sign-in failed", e.message); }
   };
-  $("btn-signout").onclick = ()=> signOut(auth);
-  $("btn-signout-denied").onclick = ()=> signOut(auth);
-  wireAdmin(db);
+  $("btn-signout").onclick = ()=> signOut(getAuth());
+  $("btn-signout-req").onclick = ()=> signOut(getAuth());
+  wireAdmin(getFirestore());
 }
 
-function wipeLocalState(){
-  state.entries=[]; state.requests=[]; state.residents=[]; state.meta=null; state.me=null; state.home=null; state.role="resident";
+/* ---------- resident self-serve request ---------- */
+function wireRequest(db){
+  $("form-request").onsubmit = async ev=>{
+    ev.preventDefault();
+    const home = +$("rq-home").value, name = $("rq-name").value.trim(), note = $("rq-note").value.trim();
+    try{
+      await setDoc(doc(db,"requests",state.email),
+        { email:state.email, home:home||null, name:name||null, note:note||null, at:serverTimestamp() },
+        { merge:true });
+      $("req-status").textContent=""; // the pending-notice toggle handles UI
+    }catch(e){ $("req-status").textContent="Couldn't send: "+e.message; }
+  };
 }
 
 /* ---------- live listeners ---------- */
 function wireLive(db){
   onSnapshot(collection(db,"entries"), snap=>{
-    state.entries = snap.docs.map(d=>({id:d.id, ...(d.data())})).sort((a,b)=>(a.date||"").localeCompare(b.date||"")||(a.createdAt?.toMillis?.()||0)-(b.createdAt?.toMillis?.()||0));
+    state.entries = snap.docs.map(d=>({id:d.id, ...d.data()}))
+      .sort((a,b)=>String(a.date||"").localeCompare(String(b.date||""))||(a.createdAt?.toMillis?.()||0)-(b.createdAt?.toMillis?.()||0));
     renderAll();
   });
   onSnapshot(doc(db,"funds","meta"), snap=>{
@@ -375,16 +416,22 @@ function wireLive(db){
   });
   if(state.role==="admin"){
     onSnapshot(collection(db,"requests"), snap=>{
-      state.requests = snap.docs.map(d=>({id:d.id, ...d.data()})).sort((a,b)=>b.at?.toMillis?.()||0 - (a.at?.toMillis?.()||0));
+      state.reqs = snap.docs.map(d=>({id:d.id, ...d.data()}));
+      renderReqs();
+    });
+    onSnapshot(collection(db,"pings"), snap=>{
+      state.pings = snap.docs.map(d=>({id:d.id, ...d.data()}))
+        .sort((a,b)=>(b.at?.toMillis?.()||0)-(a.at?.toMillis?.()||0));
       renderInbox();
     });
     onSnapshot(collection(db,"residents"), snap=>{
-      state.residents = snap.docs.map(d=>({email:d.id, ...d.data()})).sort((a,b)=>(a.name||"").localeCompare(b.name||""));
+      state.residents = snap.docs.map(d=>({email:d.id, ...d.data()})
+        .sort((a,b)=>(a.name||"").localeCompare(b.name||"")));
       renderResidents();
     });
   } else {
-    onSnapshot(query(collection(db,"requests"), where("email","==",state.email), where("resolved","==",false)), snap=>{
-      state.myRequest = snap.docs.length ? {...snap.docs[0].data(), email:state.email} : null;
+    onSnapshot(query(collection(db,"pings"), where("email","==",state.email), where("done","==",false)), snap=>{
+      state.myPings = snap.docs.map(d=>d.data());
       renderMyHome();
     });
   }
@@ -394,7 +441,7 @@ function wireLive(db){
 function renderAll(){
   renderDashboard();
   if(state.role==="resident" && state.home!=null) renderMyHome();
-  if(state.role==="admin") renderInbox();
+  if(state.role==="admin"){ renderInbox(); renderReqs(); }
 }
 
 function norm(e){
@@ -435,7 +482,6 @@ function renderDashboard(){
   $("c-due").textContent = inr(dueAmt);
   $("c-due-note").textContent = "from "+dueHomes+" home"+(dueHomes===1?"":"s");
 
-  // tiles
   const tiles = $("tiles"); tiles.innerHTML="";
   $("who-tile-title").textContent = "Who's paid — "+monthLabel(now.getFullYear(),now.getMonth());
   for(let i=1;i<=HOMES;i++){
@@ -446,7 +492,6 @@ function renderDashboard(){
       '<div class="tile '+cls+'"><div class="h">Home '+i+'</div><div class="amt">'+inr(v)+'</div><div class="st">'+st+'</div></div>');
   }
 
-  // monthly summary
   const byMonth={};
   for(const e of entries){
     const k=e.date.getFullYear()+"-"+(e.date.getMonth()+1);
@@ -466,7 +511,7 @@ function renderDashboard(){
   }
   $("months").innerHTML = entries.length ? head+body : '<tr><td colspan="6" style="text-align:center;color:var(--muted)">No entries yet.</td></tr>';
 
-  // chart (last 180 days)
+  // chart
   const daily={};
   for(const e of entries){
     const d=e.date.toISOString().slice(0,10);
@@ -500,7 +545,7 @@ function renderDashboard(){
     let d2=new Date(winStart.getFullYear(),winStart.getMonth()+1,1);
     if(d2<winStart)d2=new Date(winStart.getFullYear(),winStart.getMonth(),1);
     while(d2<now){
-      ticks+='<text x="'+x(d2.getTime())+'" y="'+(H-8)+'" text-anchor="middle" font-size="10" fill="#8a97a8">'+d2.toLocaleString("en-IN",{month:"short"})+'</text>';
+      ticks+='<text x="'+x(d2.getTime())+'" y="'+(H-8)+'" text-anchor="middle" font-size="10" fill="#8a97a8">'+d2.toLocaleString("en-IN",{month:"short"})+"</text>";
       d2=new Date(d2.getFullYear(),d2.getMonth()+1,1);
     }
     const line=pts.map(p=>x(p.date.getTime())+","+y(p.bal)).join(" ");
@@ -511,10 +556,9 @@ function renderDashboard(){
       '<path d="'+area+'" fill="url(#g)"/>'+
       '<polyline points="'+line+'" fill="none" stroke="#2f6fed" stroke-width="2.5" stroke-linejoin="round"/>'+
       '<circle cx="'+x(pts[pts.length-1].date.getTime())+'" cy="'+y(pts[pts.length-1].bal)+'" r="4" fill="#2f6fed"/>'+
-      ticks+'</svg>';
+      ticks+"</svg>";
   } else chart.innerHTML='<div class="hint" style="margin:0">Not enough history yet.</div>';
 
-  // recent
   const rec=entries.slice(-8).reverse();
   $("recent").innerHTML=rec.map(e=>{
     const isIn=e.type==="collected";
@@ -525,23 +569,20 @@ function renderDashboard(){
     if(disputed) chips+='<span class="chip bad">disputed</span>';
     const homeTag=e.home?" · Home "+e.home:"";
     const ref=e.ref?' · <a href="'+esc(e.ref)+'" target="_blank" style="color:var(--accent)">receipt</a>':"";
-    const by=e.by?' · by '+esc(e.by):"";
-    return '<li><div class="badge '+(isIn?"in":"out")+'">'+(isIn?"↓":"↑")+'</div>'+
+    const by=e.by?" · by "+esc(e.by):"";
+    return '<li><div class="badge '+(isIn?"in":"out")+'">'+(isIn?"↓":"↑")+"</div>"+
       '<div class="what">'+(esc(e.desc)||(isIn?"Collected":"Expense"))+chips+
-      '<div class="d">'+e.date.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})+homeTag+by+ref+'</div></div>'+
-      '<div class="sum '+(isIn?"in":"out")+'">'+(isIn?"+":"−")+inr(e.amount)+'</div></li>';
+      '<div class="d">'+e.date.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})+homeTag+by+ref+"</div></div>"+
+      '<div class="sum '+(isIn?"in":"out")+'">'+(isIn?"+":"−")+inr(e.amount)+"</div></li>";
   }).join("") || '<li><div class="what">No entries yet.</div></li>';
 
-  // foot
   const lastDate=entries.length?entries[entries.length-1].date:null;
-  $("foot").innerHTML="Data lives in the cloud (Firebase), signed in as <b>"+esc(state.email)+"</b><br>"+
-    (lastDate?"Last entry: "+lastDate.toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"})+" · ":"")+
-    "Nothing is stored on this phone.";
+  $("foot").innerHTML="Signed in as <b>"+esc(state.email)+"</b> · ledger lives in the cloud, not on this phone.";
 }
 
-/* ---------- resident: my home ---------- */
+/* ---------- resident: my home cross-check ---------- */
 function renderMyHome(){
-  if(state.home==null) { $("myhome-sec").hidden=true; return; }
+  if(state.home==null){ $("myhome-sec").hidden=true; return; }
   $("myhome-sec").hidden=false;
   const meta=state.meta||{monthlyDue:1000};
   const DUE=meta.monthlyDue||1000;
@@ -553,92 +594,94 @@ function renderMyHome(){
     const cf = e.confirmations && e.confirmations[state.email];
     const dp = e.disputes && e.disputes[state.email];
     return '<li style="display:flex;gap:8px;align-items:center;padding:8px 2px;border-bottom:1px solid var(--line);font-size:13.5px">'+
-      '<span style="flex:1">'+esc(e.desc||"Collected")+' <span style="color:var(--muted)">'+e.date.toLocaleDateString("en-IN",{day:"numeric",month:"short"})+'</span>'+
-      (cf?' <span class="chip ok">✓ you confirmed</span>':dp?' <span class="chip bad">disputed</span>':"")+
-      '</span>'+
-      '<b style="font-variant-numeric:tabular-nums">'+inr(e.amount)+'</b>'+
+      '<span style="flex:1">'+esc(e.desc||"Collected")+" <span style=\"color:var(--muted)\">"+e.date.toLocaleDateString("en-IN",{day:"numeric",month:"short"})+"</span>"+
+      (cf?" <span class='chip ok'>✓ you confirmed</span>":dp?" <span class='chip bad'>disputed</span>":"")+"</span>"+
+      "<b style=\"font-variant-numeric:tabular-nums\">"+inr(e.amount)+"</b>"+
       (cf?"":
-        '<button class="btn small" data-act="confirm" data-id="'+e.id+'" data-amt="'+e.amount+'">Confirm paid</button>'+
-        '<button class="btn small danger" data-act="dispute" data-id="'+e.id+'">Dispute</button>')+
-      '</li>';
+        "<button class=\"btn small\" data-act=\"confirm\" data-id=\""+e.id+"\">Confirm paid</button>"+
+        "<button class=\"btn small danger\" data-act=\"dispute\" data-id=\""+e.id+"\">Dispute</button>")+
+      "</li>";
   }).join("");
-  const nudge = total<DUE && !state.myRequest ?
-    '<button class="btn primary" id="btn-nudge" style="margin-top:10px">I paid, not recorded yet — ping admin</button>':
-    (state.myRequest?'<div style="margin-top:10px;font-size:13px;color:var(--amber)">⏳ You asked the admin to record '+inr(state.myRequest.amount||DUE)+(esc(state.myRequest.note)?' — '+esc(state.myRequest.note):'')+". They'll get a ping.</div>":'');
-  $("myhome").innerHTML='<div style="font-size:13.5px;margin-bottom:8px">Home '+state.home+' · this month: <b>'+inr(total)+'</b> of '+inr(DUE)+(total>=DUE?' <span class="chip ok">Paid up ✓</span>':'')+'</div>'+
-    (items? '<ul class="list" style="margin-top:4px">'+items+'</ul>' : '<div class="empty">No payments recorded for your home this month yet.</div>')+
+  const nudge = total<DUE ?
+    "<button class=\"btn primary\" id=\"btn-nudge\" style=\"margin-top:10px\">I paid, not recorded yet — ping admin</button>"
+    : (state.myPings.length ? "<div class=\"notice\">⏳ "+state.myPings.length+" ping"+(state.myPings.length>1?"s":"")+" sent to the admin. They'll record it — the notice disappears automatically once they do.</div>" : "");
+  $("myhome").innerHTML='<div style="font-size:13.5px;margin-bottom:8px">Home '+state.home+" · this month: <b>"+inr(total)+"</b> of "+inr(DUE)+(total>=DUE?" <span class=\"chip ok\">Paid up ✓</span>":"")+"</div>"+
+    (items? "<ul class=\"list\" style=\"margin-top:4px\">"+items+"</ul>" : "<div class=\"empty\">No payments recorded for your home this month yet.</div>")+
     nudge;
 
   document.querySelectorAll("#myhome [data-act]").forEach(b=>b.onclick=async()=>{
     const db=getFirestore(); const id=b.dataset.id;
     try{
       if(b.dataset.act==="confirm"){
-        await updateDoc(doc(db,"entries",id),{"confirmations/"+state.email}:true);
+        await updateDoc(doc(db,"entries",id),{["confirmations/"+state.email]:true});
       } else {
-        const reason=prompt("What's wrong with this entry? (admin will see it in their inbox)");
+        const reason=prompt("What's wrong with this entry? (the admin sees it in their inbox)");
         if(!reason) return;
-        await updateDoc(doc(db,"entries",id),{"disputes/"+state.email}:{reason, at:serverTimestamp()});
+        await updateDoc(doc(db,"entries",id),{["disputes/"+state.email]:{reason, at:serverTimestamp()}});
       }
-      renderAll(); // snapshot will also refresh
     }catch(err){ alert("Couldn't update: "+err.message); }
   });
   const nb=$("btn-nudge");
   if(nb) nb.onclick=async()=>{
     const note=prompt("Note for the admin (optional):");
-    await addDoc(collection(getFirestore(),"requests"),{
-      email:state.email, home:state.home, amount:DUE, note:note||"", resolved:false, at:serverTimestamp()
+    await addDoc(collection(getFirestore(),"pings"),{
+      email:state.email, home:state.home, amount:DUE, note:note||"", done:false, at:serverTimestamp()
     });
   };
+}
+
+/* ---------- admin: access requests ---------- */
+function renderReqs(){
+  const badge=$("req-badge");
+  const n=state.reqs.length;
+  badge.hidden = n===0; badge.textContent = n;
+  $("req-list").innerHTML = n ? state.reqs.map(r=>
+    '<div class="inboxitem"><b>'+esc(r.email)+'</b> wants access'+
+    (r.home?" — Home "+r.home:"")+(r.name?" ("+esc(r.name)+")":"")+(r.note?" — <i>"+esc(r.note)+"</i>":"")+
+    '<div class="formrow"><button class="btn small primary" data-approve="'+esc(r.id)+'">Approve</button>'+
+    '<button class="btn small danger" data-deny="'+esc(r.id)+'">Deny</button></div></div>'
+  ).join("") : '<div class="empty">No pending access requests.</div>';
+  $("req-list").querySelectorAll("[data-approve]").forEach(b=>b.onclick=async()=>{
+    const db=getFirestore(); const req=state.reqs.find(x=>x.id===b.dataset.approve);
+    if(!req) return;
+    // approve = register them as a resident (their request already gave us home/name)
+    await setDoc(doc(db,"residents",req.email),{
+      name:req.name||req.email, role:"resident", home:req.home??null, at:serverTimestamp()
+    });
+    await deleteDoc(doc(db,"requests",req.email));
+  });
+  $("req-list").querySelectorAll("[data-deny]").forEach(b=>b.onclick=async()=>{
+    if(!confirm("Deny and forget this request?")) return;
+    await deleteDoc(doc(getFirestore(),"requests",b.dataset.deny));
+  });
+}
+
+/* ---------- admin: pings + disputes ---------- */
+function renderInbox(){
+  const pending = state.pings.filter(p=>!p.done);
+  const n=pending.length;
+  const badge=$("ping-badge"); badge.hidden=n===0; badge.textContent=n;
+  $("inbox").innerHTML = n ? pending.map(p=>
+    '<div class="inboxitem"><span class="chip warn">ping</span> <b>'+esc(p.email)+'</b>'+(p.home?" (Home "+p.home+")":"")+
+    ' says they paid <b>'+inr(p.amount||0)+"</b>"+(p.note?" — <i>"+esc(p.note)+"</i>":"")+
+    '<div class="formrow"><button class="btn small primary" data-done="'+esc(p.id)+'">Recorded — close it</button></div></div>'
+  ).join("") : '<div class="empty">No open pings. 🎉</div>';
+  $("inbox").querySelectorAll("[data-done]").forEach(b=>b.onclick=async()=>{
+    await updateDoc(doc(getFirestore(),"pings",b.dataset.done),{done:true, doneAt:serverTimestamp()});
+  });
 }
 
 /* ---------- admin: residents ---------- */
 function renderResidents(){
   const ul=$("resident-list");
   ul.innerHTML = state.residents.length ? state.residents.map(r=>
-    '<li><span class="name">'+esc(r.name||r.email)+(r.role==="admin"?' <span class="chip warn">admin</span>':"")+'</span>'+
-    '<span class="meta2">'+esc(r.email)+(r.home?" · Home "+r.home:"")+'</span>'+
+    '<li><span class="name">'+esc(r.name||r.email)+(r.role==="admin"?" <span class=\"chip warn\">admin</span>":"")+"</span>"+
+    "<span class=\"meta2\">"+esc(r.email)+(r.home?" · Home "+r.home:"")+"</span>"+
     '<button class="btn small danger" data-del="'+esc(r.email)+'">Remove</button></li>'
-  ).join("") : '<li class="empty">No residents yet.</li>';
+  ).join("") : '<li class="empty">No residents registered yet.</li>';
   ul.querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{
-    if(!confirm('Remove '+b.dataset.del+'? Their access ends immediately.')) return;
+    if(!confirm('Remove '+b.dataset.del+'? Their access ends immediately on their next sign-in.')) return;
     await deleteDoc(doc(getFirestore(),"residents",b.dataset.del));
-  });
-}
-
-/* ---------- admin: inbox (requests + disputes) ---------- */
-function renderInbox(){
-  const pending = state.requests.filter(r=>!r.resolved);
-  const disputed = state.entries.map(norm).filter(e=>e.disputes&&Object.keys(e.disputes).length);
-  const n=pending.length+disputed.length;
-  const badge=$("inbox-badge");
-  badge.hidden = n===0; badge.textContent = n;
-  $("inbox-empty").hidden = n!==0;
-  let html="";
-  for(const r of pending){
-    html+='<div style="padding:10px 2px;border-bottom:1px solid var(--line);font-size:13.5px">'+
-      '<b>'+esc(r.email)+'</b> (Home '+ (r.home??'?') +') says they paid '+inr(r.amount||0)+(r.note?' — <i>'+esc(r.note)+'</i>':'')+'</div>'+
-      '<div class="formrow"><button class="btn small primary" data-req="'+r.id+'" data-rec="1">Record it</button>'+
-      '<button class="btn small" data-req="'+r.id+'" data-rec="0">Just mark resolved</button></div></div>';
-  }
-  for(const e of disputed){
-    for(const [em,d] of Object.entries(e.disputes)){
-      html+='<div style="padding:10px 2px;border-bottom:1px solid var(--line);font-size:13.5px">'+
-        '<span class="chip bad">dispute</span> <b>'+esc(em)+'</b> disputes: '+(e.desc||"entry")+ ' — <i>'+esc(d.reason)+'</i></div>'+
-        '<div class="formrow"><button class="btn small primary" data-fix="'+e.id+'" data-email="'+esc(em)+'">Resolved — remove flag</button></div></div>';
-    }
-  }
-  $("inbox").innerHTML=html;
-  $("inbox").querySelectorAll("[data-req]").forEach(b=>b.onclick=async()=>{
-    const db=getFirestore(); const req=state.requests.find(x=>x.id===b.dataset.req);
-    if(b.dataset.rec==="1" && req){
-      // prefill the entry form
-      $("e-type").value="collected"; $("e-home").value=req.home||""; $("e-amt").value=req.amount||""; $("e-desc").value=req.note||("Payment from "+req.email);
-      switchTab("rec");
-    }
-    await updateDoc(doc(db,"requests",b.dataset.req),{resolved:true});
-  });
-  $("inbox").querySelectorAll("[data-fix]").forEach(b=>b.onclick=async()=>{
-    await updateDoc(doc(getFirestore(),"entries",b.dataset.fix),{"disputes/"+b.dataset.email}:null);
   });
 }
 
@@ -647,7 +690,6 @@ function wireAdmin(db){
   document.querySelectorAll(".tabs .btn").forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
   $("form-entry").onsubmit=async ev=>{
     ev.preventDefault();
-    const db=getFirestore();
     const type=$("e-type").value, date=$("e-date").value, home=$("e-home").value, amt=+$("e-amt").value;
     const description=$("e-desc").value.trim(), reference=$("e-ref").value.trim();
     if(!date||!amt) return;
@@ -686,7 +728,7 @@ function wireAdmin(db){
 
 function switchTab(t){
   document.querySelectorAll(".tabs .btn").forEach(b=>b.classList.toggle("active",b.dataset.tab===t));
-  for(const id of ["rec","res","inbox","export"]) $("tab-"+id).hidden = id!==t;
+  for(const id of ["rec","req","inbox","res","export"]) $("tab-"+id).hidden = id!==t;
 }
 
 function todayStr(){ const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
