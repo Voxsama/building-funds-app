@@ -13,12 +13,12 @@ service cloud.firestore {
       return isAuth()
         && get(/databases/$(database)/documents/residents/$(myEmail())).exists;
     }
-    // ONE-TIME BOOTSTRAP: the designated admin's Gmail may create its own admin
-    // record and the fund settings (create-only) — this seeds the app the first
-    // time they sign in. Only these exact emails, and only a create, so it can
-    // never overwrite later state.
+    // ONE-TIME BOOTSTRAP: the designated admin's Gmail (bibinbethel1) may
+    // create its own admin record and the fund settings (create-only) — this
+    // seeds the app the first time they sign in. Only that exact email, and
+    // only a create, so it can never overwrite later state.
     function isBootstrap() {
-      return isAuth() && (myEmail() == 'bibinbethel1@gmail.com' || myEmail() == 'bibinb09@gmail.com');
+      return isAuth() && myEmail() == 'bibinbethel1@gmail.com';
     }
 
     // ----- residents registry: who may open the fund -----
