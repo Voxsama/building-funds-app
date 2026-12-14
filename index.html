@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building Fund</title>
+<style>
+:root{
+  --bg:#f4f6f8; --card:#ffffff; --ink:#1a2333; --muted:#6b7a90;
+  --green:#0f9d58; --green-soft:#e6f4ec;
+  --red:#d93025; --red-soft:#fdecea;
+  --amber:#b45309; --amber-soft:#fef3e2;
+  --line:#e4e9f0; --accent:#2f6fed;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+.wrap{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+header{padding:6px 2px 16px}
+header h1{font-size:22px;letter-spacing:-.2px}
+header .sub{color:var(--muted);font-size:14px;margin-top:2px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.card .label{font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.6px}
+.card .value{font-size:26px;font-weight:700;margin-top:4px;letter-spacing:-.5px}
+.card .note{font-size:12px;color:var(--muted);margin-top:2px}
+.value.green{color:var(--green)}
+.value.red{color:var(--red)}
+.section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+.section h2{font-size:15px;font-weight:700;margin-bottom:4px}
+.section .hint{font-size:12.5px;color:var(--muted);margin-bottom:12px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tile{border:1px solid var(--line);border-radius:10px;padding:10px 8px;text-align:center;background:#fff}
+.tile .h{font-size:11px;color:var(--muted);font-weight:600}
+.tile .amt{font-size:15px;font-weight:700;margin-top:2px}
+.tile .st{font-size:11px;margin-top:2px;font-weight:600}
+.tile.paid{background:var(--green-soft);border-color:#c9e6d4}
+.tile.paid .st{color:var(--green)}
+.tile.partial{background:var(--amber-soft);border-color:#f5dfc0}
+.tile.partial .st{color:var(--amber)}
+.tile.unpaid{background:#fff}
+.tile.unpaid .st{color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:600;text-align:right;padding:6px 4px;border-bottom:1px solid var(--line)}
+th:first-child{text-align:left}
+td{padding:8px 4px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+td:first-child{text-align:left;font-weight:600}
+tr:last-child td{border-bottom:none}
+td.pos{color:var(--green);font-weight:600}
+td.neg{color:var(--red);font-weight:600}
+.prog{height:5px;background:#eef1f5;border-radius:3px;overflow:hidden;min-width:70px}
+.prog i{display:block;height:100%;background:var(--accent);border-radius:3px}
+.act{list-style:none}
+.act li{display:flex;gap:10px;align-items:flex-start;padding:9px 2px;border-bottom:1px solid var(--line)}
+.act li:last-child{border-bottom:none}
+.badge{flex:0 0 auto;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;margin-top:1px}
+.badge.in{background:var(--green-soft);color:var(--green)}
+.badge.out{background:var(--red-soft);color:var(--red)}
+.act .what{font-size:13.5px;flex:1}
+.act .what .d{color:var(--muted);font-size:12px}
+.act .sum{font-weight:700;font-size:13.5px;font-variant-numeric:tabular-nums}
+.sum.in{color:var(--green)}
+.sum.out{color:var(--red)}
+.chart{width:100%;height:auto;display:block}
+.foot{font-size:12px;color:var(--muted);text-align:center;margin-top:20px;line-height:1.7}
+.foot a{color:var(--accent);text-decoration:none}
+.error,.setup{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;font-size:14px}
+.error h2,.setup h2{font-size:16px;margin-bottom:8px}
+.error li,.setup li{margin:6px 0 6px 18px;font-size:13.5px}
+.error code,.setup code{background:var(--bg);padding:1px 5px;border-radius:4px;font-size:12.5px}
+.error .fix{margin-top:10px;font-size:13px;color:var(--muted)}
+.hidden{display:none}
+svg text{font-family:inherit}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 id="title">Building Fund</h1>
+    <div class="sub" id="subtitle">8 homes &times; ₹1,000 / month</div>
+  </header>
+
+  <div id="setup" class="setup hidden">
+    <h2>One-time setup needed</h2>
+    <ol style="padding-left:18px;font-size:13.5px;line-height:1.8">
+      <li>Create a Google Sheet, name the first tab <code>Ledger</code>, and share it with <b>Anyone with the link &rarr; Viewer</b>.</li>
+      <li>Copy the Sheet ID from its URL (the part between <code>/d/</code> and <code>/edit</code>).</li>
+      <li>Open this file in a code editor and paste the ID into <code>CONFIG.SHEET_ID</code> near the top of the page source.</li>
+      <li>Save &amp; refresh. That's all — the ledger updates automatically from the sheet.</li>
+    </ol>
+  </div>
+
+  <div id="error" class="error hidden">
+    <h2>Couldn't load the ledger</h2>
+    <ul>
+      <li>Is the sheet shared with <b>"Anyone with the link &rarr; Viewer"</b>?</li>
+      <li>Does the tab name match <code>Ledger</code> (or did you update <code>SHEET_NAME</code>)?</li>
+      <li>Is the <code>SHEET_ID</code> correct?</li>
+    </ul>
+    <p class="fix">After fixing, just refresh this page.</p>
+  </div>
+
+  <main id="main" class="hidden">
+    <div class="cards">
+      <div class="card">
+        <div class="label">Balance</div>
+        <div class="value green" id="c-balance">—</div>
+        <div class="note">total collected − total spent</div>
+      </div>
+      <div class="card">
+        <div class="label">Collected this month</div>
+        <div class="value" id="c-collected">—</div>
+        <div class="note" id="c-collected-note">of &yen;8,000 expected</div>
+      </div>
+      <div class="card">
+        <div class="label">Spent this month</div>
+        <div class="value red" id="c-expensed">—</div>
+        <div class="note" id="c-expensed-note">on 0 entries</div>
+      </div>
+      <div class="card">
+        <div class="label">Still to collect</div>
+        <div class="value" id="c-due">—</div>
+        <div class="note" id="c-due-note">from 0 homes</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2 id="who-tile-title">Who's paid</h2>
+      <div class="hint" id="who-hint">This month, so far.</div>
+      <div class="tiles" id="tiles"></div>
+    </div>
+
+    <div class="section">
+      <h2>Balance over time</h2>
+      <div class="hint">Last 6 months.</div>
+      <div id="chart"></div>
+    </div>
+
+    <div class="section">
+      <h2>Monthly summary</h2>
+      <div class="hint">Closing balance = what the fund had at month-end.</div>
+      <div style="overflow-x:auto"><table id="months"></table></div>
+    </div>
+
+    <div class="section">
+      <h2>Recent activity</h2>
+      <div class="hint">Latest 8 ledger entries.</div>
+      <ul class="act" id="recent"></ul>
+    </div>
+  </main>
+
+  <div class="foot" id="foot"></div>
+</div>
+
+<script>
+// ====== CONFIG — edit these when you set up ============
+const CONFIG = {
+  SHEET_ID: "PASTE_GOOGLE_SHEET_ID_HERE",
+  SHEET_NAME: "Ledger",        // tab name in your Google Sheet
+  HOMES: 8,                    // number of homes
+  MONTHLY_DUE: 1000,           // rupees each home pays per month
+  BUILDING_NAME: "Building Fund",
+};
+// ========================================================
+
+const $ = id => document.getElementById(id);
+const inr = n => "₹" + Math.round(n).toLocaleString("en-IN");
+const monthLabel = (y,m) => new Date(y,m,1).toLocaleString("en-IN",{month:"long",year:"numeric"});
+
+let entries = [];
+
+function parseCsv(text){
+  const rows=[]; let row=[], field="", inQ=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(inQ){
+      if(c==='"'){ if(text[i+1]==='"'){field+='"';i++;} else inQ=false; }
+      else field+=c;
+    } else {
+      if(c==='"') inQ=true;
+      else if(c===","){row.push(field);field="";}
+      else if(c==="\n"){row.push(field);rows.push(row);row=[];field="";}
+      else if(c!=="\r") field+=c;
+    }
+  }
+  if(field!==""||row.length){row.push(field);rows.push(row);}
+  return rows.filter(r=>r.some(v=>v.trim()!==""));
+}
+
+function colIndex(name,row){
+  const k=name.trim().toLowerCase();
+  const i=row.findIndex(c=>c.trim().toLowerCase().replace(/[^a-z]/g,"").includes(k.replace(/[^a-z]/g,"")));
+  return i;
+}
+
+function parseDate(s){
+  s=String(s).trim();
+  let m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if(m) return new Date(+m[1],+m[2]-1,+m[3]);
+  m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})/);
+  if(m){ let y=+m[3]; if(y<100)y+=2000; return new Date(y,+m[2]-1,+m[1]); }
+  m=s.match(/^(\d{1,2})[ \t]+([A-Za-z]{3,})[ \t]+(\d{4})/);
+  if(m){
+    const mon=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+    const mi=mon.indexOf(m[2].slice(0,3).toUpperCase());
+    if(mi>=0) return new Date(+m[3],mi,+m[1]);
+  }
+  return null;
+}
+
+function parseRows(rows){
+  if(rows.length<2) return [];
+  const head=rows[0];
+  const iDate=head.findIndex(c=>/date/i.test(c));
+  const iType=head.findIndex(c=>/type|entry/i.test(c));
+  const iHome=head.findIndex(c=>/home/i.test(c));
+  const iAmt =head.findIndex(c=>/amount/i.test(c));
+  const iDesc=head.findIndex(c=>/desc|note/i.test(c));
+  if(iDate<0||iAmt<0||iType<0) return [];
+  const out=[];
+  for(const r of rows.slice(1)){
+    const date=parseDate(r[iDate]);
+    const amt=parseFloat(String(r[iAmt]||"").replace(/[^0-9.\-]/g,""));
+    const typeRaw=String(r[iType]||"").trim().toLowerCase();
+    if(!date||!isFinite(amt)||amt===0) continue;
+    const type=/exp|spend/.test(typeRaw)?"expense":/col|incom|dues|received/.test(typeRaw)?"collected":null;
+    if(!type) continue;
+    const home=parseInt(String(r[iHome]||"").trim(),10);
+    const rawRef=String(r[r.length-1]||"").trim();
+  out.push({date,type,home:isFinite(home)?home:null,amount:amt,desc:String(r[iDesc]||"").trim(),ref:rawRef.indexOf("http")===0?rawRef:""});
+  }
+  out.sort((a,b)=>a.date-b.date);
+  return out;
+}
+
+function render(){
+  const now=new Date();
+  const curKey=now.getFullYear()*12+now.getMonth();
+  const totalCollected=entries.filter(e=>e.type==="collected").reduce((s,e)=>s+e.amount,0);
+  const totalExpensed =entries.filter(e=>e.type==="expense").reduce((s,e)=>s+e.amount,0);
+  const balance=totalCollected-totalExpensed;
+  const expected=CONFIG.HOMES*CONFIG.MONTHLY_DUE;
+
+  // this month
+  const thisMonth=entries.filter(e=>{const k=e.date.getFullYear()*12+e.date.getMonth();return k===curKey;});
+  const perHome={};
+  for(let i=1;i<=CONFIG.HOMES;i++)perHome[i]=0;
+  let mCollected=0,mExpensed=0,mExpenseCount=0;
+  for(const e of thisMonth){
+    if(e.type==="collected"){mCollected+=e.amount;if(e.home&&perHome[e.home]!==undefined)perHome[e.home]+=e.amount;}
+    else{mExpensed+=e.amount;mExpenseCount++;}
+  }
+  const dueHomes=Object.values(perHome).filter(v=>v===0).length;
+  const dueAmount=Object.values(perHome).reduce((s,v)=>s+Math.max(0,CONFIG.MONTHLY_DUE-v),0);
+
+  $("c-balance").textContent=inr(balance);
+  $("c-balance").className="value "+(balance>=0?"green":"red");
+  $("c-collected").textContent=inr(mCollected);
+  $("c-collected-note").textContent="of "+inr(expected)+" expected · "+monthLabel(now.getFullYear(),now.getMonth());
+  $("c-expensed").textContent=inr(mExpensed);
+  $("c-expensed-note").textContent="on "+mExpenseCount+" entr"+(mExpenseCount===1?"y":"ies");
+  $("c-due").textContent=inr(dueAmount);
+  $("c-due-note").textContent="from "+dueHomes+" home"+(dueHomes===1?"":"s");
+
+  // tiles
+  const tiles=$("tiles"); tiles.innerHTML="";
+  $("who-tile-title").textContent="Who's paid — "+monthLabel(now.getFullYear(),now.getMonth());
+  for(let i=1;i<=CONFIG.HOMES;i++){
+    const v=perHome[i];
+    const cls=v>=CONFIG.MONTHLY_DUE?"paid":(v>0?"partial":"unpaid");
+    const st=v>=CONFIG.MONTHLY_DUE?"Paid":(v>0?"Partial":"Not yet");
+    tiles.insertAdjacentHTML("beforeend",
+      '<div class="tile '+cls+'"><div class="h">Home '+i+'</div><div class="amt">'+inr(v)+'</div><div class="st">'+st+'</div></div>');
+  }
+
+  // monthly summary (last 12 months incl. current)
+  const byMonth={};
+  for(const e of entries){
+    const k=e.date.getFullYear()+"-"+(e.date.getMonth()+1);
+    byMonth[k]=byMonth[k]||{c:0,x:0};
+    if(e.type==="collected")byMonth[k].c+=e.amount; else byMonth[k].x+=e.amount;
+  }
+  const keys=Object.keys(byMonth).sort();
+  const last12=keys.slice(-12);
+  const table=$("months");
+  let head="<tr><th>Month</th><th>Collected</th><th>Spent</th><th>Net</th><th>Closing</th><th>Collected vs "+inr(expected)+"</th></tr>";
+  let cum=0, body="";
+  const openBal=entries.filter(e=>last12.length && (e.date.getFullYear()+"-"+(e.date.getMonth()+1))<last12[0]).reduce((s,e)=>s+(e.type==="collected"?e.amount:-e.amount),0);
+  for(const k of last12){
+    const [y,mm]=k.split("-");
+    const row=byMonth[k]; cum+=row.c-row.x;
+    const closing=openBal+cum;
+    const net=row.c-row.x;
+    const pct=Math.min(100,Math.round(row.c/expected*100));
+    body+="<tr><td>"+monthLabel(+y,+mm-1)+"</td><td>"+inr(row.c)+"</td><td>"+inr(row.x)+"</td>"+
+      "<td class='"+(net>=0?"pos":"neg")+"'>"+(net>=0?"+":"")+inr(net)+"</td><td>"+inr(closing)+"</td>"+
+      "<td><div class='prog'><i style='width:"+pct+"%'></i></div></td></tr>";
+  }
+  table.innerHTML=head+body;
+
+  // chart: last 180 days
+  const chart=$("chart");
+  const daily={};
+  for(const e of entries){
+    const d=e.date.toISOString().slice(0,10);
+    daily[d]=(daily[d]||0)+(e.type==="collected"?e.amount:-e.amount);
+  }
+  const days=Object.keys(daily).sort();
+  const winStart=new Date(now.getTime()-180*864e5);
+  let cum2=0; const pts=[];
+  const preWin=entries.filter(e=>e.date<winStart).reduce((s,e)=>s+(e.type==="collected"?e.amount:-e.amount),0);
+  cum2=preWin;
+  let lastDay=null;
+  for(const d of days){
+    if(d<winStart.toISOString().slice(0,10)){cum2+=daily[d];continue;}
+    cum2+=daily[d];
+    const [Y,M,DD]=d.split("-");
+    pts.push({date:new Date(+Y,+M-1,+DD),bal:cum2});
+    lastDay=d;
+  }
+  // carry the flat line to today
+  if(!lastDay||lastDay<now.toISOString().slice(0,10)) pts.push({date:now,bal:cum2});
+  if(pts.length>=2){
+    const W=680,H=220,pl=54,pr=10,pt=14,pb=26;
+    const lo=Math.min(0,...pts.map(p=>p.bal)), hi=Math.max(0,...pts.map(p=>p.bal));
+    const span=(hi-lo)||1;
+    const x=t=>pl+(t-winStart.getTime())/((now.getTime())-winStart.getTime())*(W-pl-pr);
+    const y=v=>pt+(1-(v-lo)/span)*(H-pt-pb);
+    let grid="",gline="";
+    for(let i=0;i<=3;i++){
+      const v=lo+i*span/3, gy=y(v);
+      grid+='<line x1="'+pl+'" y1="'+gy+'" x2="'+(W-pr)+'" y2="'+gy+'" stroke="#eef1f5"/>'+
+            '<text x="'+(pl-6)+'" y="'+(gy+4)+'" text-anchor="end" font-size="10" fill="#8a97a8">'+Math.round(v/1000)+"k</text>";
+      if(Math.abs(v)<1) gline='<line x1="'+pl+'" y1="'+y(0)+'" x2="'+(W-pr)+'" y2="'+y(0)+'" stroke="#c8d2de" stroke-dasharray="4 4"/>';
+    }
+    // month ticks
+    let ticks="";
+    let d2=new Date(winStart.getFullYear(),winStart.getMonth()+1,1);
+    if(d2<winStart)d2=new Date(winStart.getFullYear(),winStart.getMonth(),1);
+    while(d2<now){
+      ticks+='<text x="'+x(d2.getTime())+'" y="'+(H-8)+'" text-anchor="middle" font-size="10" fill="#8a97a8">'+d2.toLocaleString("en-IN",{month:"short"})+'</text>';
+      d2=new Date(d2.getFullYear(),d2.getMonth()+1,1);
+    }
+    const line=pts.map(p=>x(p.date.getTime())+","+y(p.bal)).join(" ");
+    const area="M "+pl+" "+y(lo)+" L "+line.replace(/ /g," L ")+" L "+x(now.getTime())+" "+y(lo)+" Z";
+    chart.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" class="chart">'+
+      '<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">'+
+      '<stop offset="0" stop-color="#2f6fed" stop-opacity=".18"/><stop offset="1" stop-color="#2f6fed" stop-opacity="0"/></linearGradient></defs>'+
+      grid+gline+
+      '<path d="'+area+'" fill="url(#g)"/>'+
+      '<polyline points="'+line+'" fill="none" stroke="#2f6fed" stroke-width="2.5" stroke-linejoin="round"/>'+
+      '<circle cx="'+x(pts[pts.length-1].date.getTime())+'" cy="'+y(pts[pts.length-1].bal)+'" r="4" fill="#2f6fed"/>'+
+      ticks+'</svg>';
+  } else chart.innerHTML='<div class="hint" style="margin:0">Not enough history yet.</div>';
+
+  // recent
+  const rec=entries.slice(-8).reverse();
+  $("recent").innerHTML=rec.map(e=>{
+    const isIn=e.type==="collected";
+    const homeTag=e.home?" · Home "+e.home:"";
+    const ref=e.ref?' · <a href="'+e.ref+'" target="_blank" style="color:var(--accent)">receipt</a>':'';
+    return '<li><div class="badge '+(isIn?"in":"out")+'">'+(isIn?"↓":"↑")+'</div>'+
+      '<div class="what">'+(e.desc||e.type+homeTag)+'<div class="d">'+e.date.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})+homeTag+ref+'</div></div>'+
+      '<div class="sum '+(isIn?"in":"out")+'">'+(isIn?"+":"−")+inr(e.amount)+'</div></li>';
+  }).join("") || '<li><div class="what">No entries yet.</div></li>';
+
+  const lastDate=entries.length?entries[entries.length-1].date:null;
+  $("foot").innerHTML="Ledger data lives in a Google Sheet, edited only by the treasurer.<br>"+
+    (lastDate?"Last entry: "+lastDate.toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"})+" · ":"")+
+    "View the <a href=\"https://docs.google.com/spreadsheets/d/"+CONFIG.SHEET_ID+"/gviz/tq?sheet="+encodeURIComponent(CONFIG.SHEET_NAME)+"&tqx=out:csv\" target=\"blank\">raw data</a> anytime.";
+
+  $("main").classList.remove("hidden");
+}
+
+(async function(){
+  if(!CONFIG.SHEET_ID||CONFIG.SHEET_ID.indexOf("PASTE")===0){
+    $("setup").classList.remove("hidden"); return;
+  }
+  $("title").textContent=CONFIG.BUILDING_NAME;
+  $("subtitle").textContent=CONFIG.HOMES+" homes × "+inr(CONFIG.MONTHLY_DUE)+" / month";
+  try{
+    const url="https://docs.google.com/spreadsheets/d/"+CONFIG.SHEET_ID+"/gviz/tq?sheet="+
+      encodeURIComponent(CONFIG.SHEET_NAME)+"&tqx=out:csv&_="+Date.now();
+    const res=await fetch(url,{cache:"no-store"});
+    if(!res.ok) throw new Error("HTTP "+res.status);
+    entries=parseRows(parseCsv(await res.text()));
+    render();
+  }catch(err){
+    $("error").classList.remove("hidden");
+    console.error(err);
+  }
+})();
+</script>
+</body>
+</html>
