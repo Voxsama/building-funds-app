@@ -460,8 +460,10 @@ function wireLive(db){
 /* ---------- main render ---------- */
 function renderAll(){
   renderDashboard();
+  const isAdmin = state.role==="admin";
+  $("admin").hidden = !isAdmin;
   if(state.role==="resident" && state.home!=null) renderMyHome();
-  if(state.role==="admin"){ renderInbox(); renderReqs(); }
+  if(isAdmin){ renderInbox(); renderReqs(); }
 }
 
 function norm(e){
