@@ -349,6 +349,26 @@ function boot(){
     }
     state.email = user.email.toLowerCase();
     const res = await getDoc(doc(db,"residents",state.email));
+    // One-time bootstrap: the designated admin's first sign-in seeds the
+    // registry + fund settings (allowed by the create-only bootstrap rules).
+    if(!res.exists && (state.email==="bibinbethel1@gmail.com" || state.email==="bibinb09@gmail.com")){
+      try{
+        await setDoc(doc(db,"residents",state.email),{name:"Admin",role:"admin",home:1,at:serverTimestamp()});
+      }catch(e){ console.warn("admin bootstrap:", e.message); }
+      try{
+        const meta=await getDoc(doc(db,"funds","meta"));
+        if(!meta.exists){
+          await setDoc(doc(db,"funds","meta"),{buildingName:"Building Fund",homes:8,monthlyDue:1000});
+        }
+      }catch(e){ console.warn("meta bootstrap:", e.message); }
+      // re-read and fall through to the normal flow
+      state.me={name:"Admin",role:"admin",home:1};
+      state.role="admin"; state.home=1;
+      showScreen("screen-app");
+      wireLive(db);
+      renderAll();
+      return;
+    }
     if(!res.exists){
       state.role="pending"; state.home=null; state.me=null;
       showScreen("screen-request");

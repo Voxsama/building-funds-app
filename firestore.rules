@@ -13,16 +13,22 @@ service cloud.firestore {
       return isAuth()
         && get(/databases/$(database)/documents/residents/$(myEmail())).exists;
     }
+    // ONE-TIME BOOTSTRAP: the designated admin's Gmail may create its own admin
+    // record and the fund settings (create-only) — this seeds the app the first
+    // time they sign in. Only these exact emails, and only a create, so it can
+    // never overwrite later state.
+    function isBootstrap() {
+      return isAuth() && (myEmail() == 'bibinbethel1@gmail.com' || myEmail() == 'bibinb09@gmail.com');
+    }
 
     // ----- residents registry: who may open the fund -----
-    // A person can read their own record; only admins create/remove/modify.
     match /residents/{email} {
       allow read: if isAdmin() || (isAuth() && email == myEmail());
-      allow write: if isAdmin();
+      allow create: if isAdmin() || (isBootstrap() && email == myEmail() && request.resource.data.role == 'admin');
+      allow update, delete: if isAdmin();
     }
 
     // ----- self-serve access requests (residents sign up themselves) -----
-    // Only for their OWN email; admin approves by creating the residents doc.
     match /requests/{email} {
       allow create: if isAuth() && email == myEmail();
       allow read:   if isAdmin() || (isAuth() && email == myEmail());
@@ -30,9 +36,6 @@ service cloud.firestore {
     }
 
     // ----- the ledger -----
-    // Registered residents read; only admins add/remove entries.
-    // A resident may also toggle ONLY their own confirmation/dispute flags
-    // so they can cross-check "yes I paid this" against the admin's records.
     match /entries/{entry} {
       allow read: if isRegistered() || isAdmin();
       allow create, delete: if isAdmin();
@@ -54,7 +57,8 @@ service cloud.firestore {
     // ----- fund settings (building name, homes, monthly due) -----
     match /funds/{doc} {
       allow read: if isRegistered() || isAdmin();
-      allow write: if isAdmin();
+      allow create: if isAdmin() || isBootstrap();
+      allow update, delete: if isAdmin();
     }
   }
 }
